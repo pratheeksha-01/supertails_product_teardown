@@ -1,657 +1,901 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Supertails Product Breakdown - Interactive</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bgWarm: '#F7FBEF',
-                        cardWarm: '#EEF6D8',
-                        textDark: '#2F3A1F',
-                        accentBrown: '#A8CF45',
-                        accentLight: '#DCECB2',
-                        accentPop: '#B7D957',
-                        alertRed: '#D96C6C',
-                        successGreen: '#6E9F2E'
-                    },
-                    fontFamily: {
-                        heading: ['Poppins', 'sans-serif'],
-                        body: ['Lato', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { font-family: 'Lato', sans-serif; color: #2F3A1F; background-color: #F7FBEF; }
-        h1, h2, h3, h4, .font-heading { font-family: 'Poppins', sans-serif; }
-        
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-width: 400px;
-            margin-left: auto;
-            margin-right: auto;
-            height: 300px;
-            max-height: 400px;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick Together Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Bebas Neue";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{--red:#E50914;--ink:#F5F5F1;--muted:#A3A3A3;--line:#2a2a2a;--teal:#46D3B5;--amber:#F5B841}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);font-family:Inter,"Noto Sans Devanagari","Noto Sans Malayalam",system-ui,sans-serif;background:#050505}
+body{min-height:100vh;background:radial-gradient(1100px 620px at 38% 26%,#2b0a0d 0%,rgba(5,5,5,0) 62%),#050505}
+button{font-family:inherit}
+.page{max-width:1420px;margin:0 auto;padding:36px 28px 56px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+h1.title{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:64px;line-height:.95;margin:10px 0 8px;letter-spacing:.01em}
+.sub{color:#C9C9C9;font-size:16px;max-width:760px;line-height:1.5;margin:0}
+.byline{color:var(--muted);font-size:13px;margin-top:10px}
+.stage{display:flex;gap:36px;align-items:flex-start;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.tvwrap{flex:1 1 720px;max-width:1120px;min-width:0}
+.tv{background:#0c0c0c;border-radius:18px;padding:12px;box-shadow:0 50px 140px rgba(229,9,20,.14),0 0 0 1px #1f1f1f}
+.tv-inner{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#000}
+.screen{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden}
+.stand{width:220px;height:12px;margin:0 auto;background:#141414;border-radius:0 0 12px 12px}
+.devlabel{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+.phonewrap{flex:0 0 300px}
+.phone{width:300px;height:620px;border-radius:46px;background:#0c0c0c;padding:11px;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px #222}
+.phone-inner{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#0a0a0a;position:relative}
+.guide{max-width:1120px;margin:30px auto 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:13px;line-height:1.4;background:rgba(255,255,255,.02)}
+.step b{display:block;color:#ddd;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.step.on{border-color:var(--red);color:var(--ink);background:rgba(229,9,20,.08)}
+.hintbar{max-width:1120px;margin:16px auto 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:#d8d8d8;font-size:15px}
+.reset{background:none;border:1px solid #444;color:var(--ink);border-radius:999px;padding:10px 18px;font-size:14px;cursor:pointer}
+.reset:hover{border-color:#888}
+.why{max-width:1120px;margin:34px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.scen{max-width:1120px;margin:26px auto 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#cfcfcf;font-size:14px}
+.scen .sg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-right:14px}
+.scen b{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a;margin-right:4px}
+.scen button{background:none;border:1px solid #444;color:#ddd;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+.scen button.on{background:#fff;color:#111;border-color:#fff;font-weight:700}
+.scen span{color:var(--muted);font-size:13px;flex-basis:100%}
+.metrics{max-width:1120px;margin:22px auto 0;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.02);display:grid;grid-template-columns:1fr 1.6fr;gap:12px 24px}
+.mhead{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.mhead h3{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase}.mhead span{color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.kpis div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.kpis b{display:block;font-size:20px;color:var(--ink);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums;margin-bottom:2px}
+.events{list-style:none;margin:0;padding:0;font-size:13px;color:#cfcfcf;display:flex;flex-direction:column;gap:6px;min-height:230px}
+.events li{display:grid;grid-template-columns:40px 170px 1fr;gap:10px;align-items:baseline;border-bottom:1px solid #1c1c1c;padding-bottom:5px}
+.events .et{color:var(--muted);font-variant-numeric:tabular-nums}.events code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--teal);font-size:12.5px}
+.events .empty{display:block;color:var(--muted);border:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){.metrics{grid-template-columns:1fr}.events li{grid-template-columns:40px 1fr}.events .ed{grid-column:2}}
+.why div{border-top:2px solid var(--red);padding-top:12px;color:#cfcfcf;font-size:14px;line-height:1.55}
+.why h3{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.foot{max-width:1120px;margin:28px auto 0;color:#8a8a8a;font-size:12px}
+@media (max-width:760px){h1.title{font-size:44px}.guide{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}.phonewrap{flex-basis:100%;display:flex;flex-direction:column;align-items:center}}
 
-        .nav-link.active {
-            background-color: #A8CF45;
-            color: #FFFFFF;
-            font-weight: 600;
-            transform: translateX(10px);
-        }
+/* ---------- TV views (1280x720 logical) ---------- */
+.v{position:absolute;inset:0}
+.art{position:absolute;inset:0}
+.art svg,.poster svg,.tile svg,.c3 .im svg,.phcard .im svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fadein{animation:fadein .45s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:28px 56px;z-index:3;background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,0))}
+.nav .links{display:flex;gap:26px;font-size:17px;color:#d6d6d6}
+.nav .links span:first-child{color:#fff;font-weight:700}
+.pt-btn{position:relative;display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;border:none;border-radius:999px;padding:14px 24px;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(229,9,20,.45)}
+.pt-btn.hot::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid rgba(229,9,20,.7);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+.tip{position:absolute;top:96px;right:56px;background:#fff;color:#111;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:3}
+.tip::before{content:"";position:absolute;top:-8px;right:60px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}
+.tip small{display:block;font-weight:500;color:#555;font-size:13px;margin-top:2px}
+.shadeL{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.65) 38%,rgba(0,0,0,0) 72%),linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,0) 45%)}
+.hero{position:absolute;left:56px;top:128px;width:720px;z-index:2}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.3em;color:#e6e6e6}
+.tag i{width:4px;height:18px;background:var(--red);display:inline-block}
+.bigtitle{font-family:"Bebas Neue",Impact,sans-serif;font-size:112px;line-height:.88;margin:12px 0 14px;letter-spacing:.01em}
+.meta{display:flex;gap:12px;align-items:center;font-size:16px;color:#e8e8e8;flex-wrap:wrap}
+.meta .pill{border:1px solid #9a9a9a;padding:1px 7px;border-radius:4px;font-size:13px}
+.desc{font-size:18px;line-height:1.5;color:#e1e1e1;margin:14px 0 22px;max-width:540px}
+.btnrow{display:flex;gap:12px}
+.bw{background:#fff;color:#111;border:none;border-radius:6px;padding:13px 26px;font-size:18px;font-weight:700;display:flex;gap:10px;align-items:center;cursor:pointer}
+.bg{background:rgba(109,109,110,.7);color:#fff;border:none;border-radius:6px;padding:13px 24px;font-size:18px;font-weight:600;display:flex;gap:10px;align-items:center;cursor:pointer}
+.row{position:absolute;left:56px;right:0;bottom:36px;z-index:2}
+.row h4{margin:0 0 12px;font-size:20px;font-weight:700}
+.tiles{display:flex;gap:10px}
+.tile{position:relative;width:196px;height:110px;border-radius:6px;overflow:hidden;flex-shrink:0}
+.tile .tt{position:absolute;left:10px;bottom:8px;font-family:"Bebas Neue",sans-serif;font-size:24px;letter-spacing:.03em;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.blur{position:absolute;inset:-40px;filter:blur(22px) brightness(.32) saturate(1.2)}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;z-index:2}
+.center.tight{gap:14px}
+.h2{font-size:52px;font-weight:800;margin:0;letter-spacing:-.01em}
+.profiles{display:flex;gap:34px}
+.prof{background:none;border:none;color:#e5e5e5;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer;font-size:19px}
+.prof .sq{position:relative;width:118px;height:118px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:72px;color:rgba(0,0,0,.72);border:4px solid transparent;transition:transform .2s,border-color .2s,opacity .2s}
+.prof.on .sq{border-color:#fff}
+.prof.off{opacity:.42}
+.prof:hover .sq{transform:translateY(-3px)}
+.check{position:absolute;top:-12px;right:-12px;width:34px;height:34px;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center}
+.notice{background:rgba(70,211,181,.12);border:1px solid rgba(70,211,181,.6);color:#b9f3e5;padding:10px 16px;border-radius:8px;font-size:16px}
+.chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.chiplbl{font-size:14px;color:#bdbdbd;margin-bottom:-6px;margin-top:4px}
+.chip{border:1px solid #666;background:rgba(0,0,0,.35);color:#eee;border-radius:999px;padding:9px 20px;font-size:16px;cursor:pointer}
+.chip.on{background:#fff;color:#111;border-color:#fff;font-weight:600}
+.prof.sm{font-size:17px;gap:10px}
+.prof.sm .sq{width:96px;height:96px;font-size:46px}
+.profnote{font-size:15px;color:#bdbdbd;margin-top:-6px}
+.again{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);color:#eee;border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer}
+.again:hover{border-color:#fff}
+.ui-ind .ptk,.ui-ind .olbl,.ui-ind .whybox span,.ui-ind .mtag{letter-spacing:0;text-transform:none}
+.quick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.again.star{border-color:rgba(245,184,65,.7);color:#ffe3a6}
+.chip.dis{opacity:.38;cursor:not-allowed;text-decoration:line-through}.chip.ghost{border-style:dashed;background:none;color:#ddd}
+.guess{font-size:13px;color:#a9a9a9;margin-left:6px;align-self:center}.cur{font-size:16px;color:#eee;align-self:center;margin-right:6px}.cur small{color:#999;font-size:13px;margin-left:6px}
+.notice.warn{background:rgba(245,184,65,.12);border-color:rgba(245,184,65,.6);color:#f7dfa6}
+.savebox{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 14px;font-size:15px;color:#e8e8e8}.savebox span{display:flex;gap:8px}
+.ask{display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:15px;color:#fff}.ask span{display:flex;gap:8px}.thanks{color:var(--teal)!important;margin-top:8px}
+.flag{font-size:13px;color:#a9a9a9;align-self:center}.lnk.sm{font-size:13px;color:#cfcfcf;align-self:center;margin-left:4px}
+.ctl{font-size:14px;color:#bbb;border:1px dashed #666;border-radius:999px;padding:10px 16px}
+.lite .kb,.lite .pvbar,.lite .enter,.lite .fadein,.lite .pt-btn.hot::after,.lite .nudge{animation:none!important}.lite .pvbar{display:none}
+@media (prefers-reduced-motion:reduce){.kb,.pvbar,.enter,.fadein,.pt-btn.hot::after,.nudge,.burst i{animation:none!important}}
+.opts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center;max-width:1120px}
+.olbl{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a9a9a9;text-align:right}
+.opts .chips{justify-content:flex-start;gap:7px}.opts .chip{font-size:14.5px;padding:7px 13px}
+.two{display:flex;gap:44px;justify-content:center}
+.two>div{display:flex;flex-direction:column;align-items:center;gap:12px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;font-size:16px}
+.ck{display:flex;align-items:center;gap:9px;color:#e6e6e6;min-width:0}
+.ck i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(70,211,181,.2);color:var(--teal);font-style:normal;font-size:13px;font-weight:800;flex:none}
+.ck.no{color:#f3dfb4}.ck.no i{background:rgba(245,184,65,.22);color:var(--amber)}
+.learn{font-size:15px;color:#c9c9c9;max-width:640px;line-height:1.45}
+.tip.nudge{animation:drop .4s ease both}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.tip .tb{display:flex;gap:8px;margin-top:12px}
+.tbp{background:var(--red);color:#fff;border:none;border-radius:6px;padding:9px 16px;font-weight:700;font-size:15px;cursor:pointer}
+.tbn{background:#e9e9e9;color:#111;border:none;border-radius:6px;padding:9px 16px;font-weight:600;font-size:15px;cursor:pointer}
+.poster .kb{position:absolute;inset:0;animation:kb 12s ease-out both}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-10px)}}
+.poster .pv{position:absolute;left:12px;top:12px;z-index:2;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.poster .pvbar{position:absolute;left:0;bottom:0;height:4px;background:rgba(255,255,255,.85);z-index:2;animation:pvb 12s linear both}
+@keyframes pvb{from{width:0}to{width:100%}}
+.tl{display:flex;align-items:center;gap:10px}
+.tagp{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.55);color:#eee;border-radius:4px;padding:3px 7px}
+.tagp.alt{border-color:var(--teal);color:var(--teal)}
+.whybox em{display:block;font-style:normal;font-size:15px;color:#cfcfcf;margin-top:6px;line-height:1.4}
+.cards3.many .c3{width:220px}.cards3.many .c3 .im{height:124px}.cards3.many .c3 .im .tt{font-size:26px}
+.lnk{background:none;border:none;color:#fff;text-decoration:underline;font:inherit;cursor:pointer;padding:0;margin-left:4px}
+.playshade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.1) 55%),linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0) 30%)}
+.ptop{position:absolute;left:56px;top:44px;z-index:2}
+.ptitle{font-family:"Bebas Neue",sans-serif;font-size:72px;line-height:.9;margin-top:8px}
+.pmeta{color:#ddd;font-size:16px;margin-top:6px}
+.pbar{position:absolute;left:56px;right:56px;bottom:48px;height:6px;background:rgba(255,255,255,.25);border-radius:6px;z-index:2}
+.pfill{position:absolute;left:0;top:0;bottom:0;width:2%;background:var(--red);border-radius:6px}.pfill.q{width:9%}
+.ptime{position:absolute;left:0;top:14px;font-size:14px;color:#ddd}
+.pcard{position:absolute;right:56px;bottom:96px;width:460px;background:rgba(18,18,18,.94);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:18px 20px;z-index:3;display:flex;flex-direction:column;gap:14px;color:#ddd}
+.pcard b{display:block;color:#fff;font-size:19px;margin-bottom:4px}.pcard small{font-size:14px;color:#bbb;line-height:1.45;display:block}
+.pcard.ok{flex-direction:row;align-items:flex-start;border-color:rgba(70,211,181,.6)}.pcard.ok svg{color:var(--teal);flex:none;margin-top:4px}
+.pbtns{display:flex;gap:10px}.bw.sm,.bg.sm{padding:10px 16px;font-size:15px}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cta{background:var(--red);color:#fff;border:none;border-radius:6px;padding:16px 40px;font-size:20px;font-weight:700;cursor:pointer;margin-top:6px}
+.pick{position:absolute;inset:0;display:flex;gap:56px;align-items:center;padding:0 80px;z-index:2}
+.poster{position:relative;width:330px;height:495px;border-radius:14px;overflow:hidden;flex-shrink:0;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.poster .pt{position:absolute;left:18px;right:18px;bottom:16px;font-family:"Bebas Neue",sans-serif;font-size:54px;line-height:.9;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.enter{animation:enter .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateX(60px) rotate(4deg)}to{opacity:1;transform:none}}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.topline{display:flex;justify-content:space-between;align-items:center}
+.ptk{font-size:14px;font-weight:700;letter-spacing:.24em;color:var(--red)}
+.timer{font-size:15px;color:#cfcfcf;font-variant-numeric:tabular-nums}
+.infot{font-family:"Bebas Neue",sans-serif;font-size:86px;line-height:.9;margin:0}
+.whybox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 18px;font-size:18px;line-height:1.45}
+.whybox span{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--amber);margin-bottom:4px}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:flex;align-items:center;gap:12px;font-size:15px}
+.bar .n{width:58px;color:#ddd}
+.bar .tr{flex:1;height:7px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar .fl{height:100%;border-radius:9px}
+.bar .p{width:96px;color:#bbb}
+.votes{display:flex;gap:10px;flex-wrap:wrap}
+.vchip{display:flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;font-size:15px;background:rgba(255,255,255,.08);color:#ddd}
+.vchip .dot{width:9px;height:9px;border-radius:50%;background:#777}
+.vchip.done{background:rgba(70,211,181,.16);color:#c6f6ea}
+.vchip.done .dot{background:var(--teal)}
+.vchip.wait .dot{background:var(--amber);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.note{color:var(--amber);font-size:16px;min-height:20px}
+.turn{display:flex;align-items:center;gap:12px;font-size:17px}
+.turn b{font-size:13px;font-weight:800;letter-spacing:.2em;padding:7px 12px;border-radius:6px;color:#111}
+.pass{background:rgba(245,184,65,.12);border:1px solid rgba(245,184,65,.55);color:#ffe3a8;border-radius:10px;padding:10px 14px;font-size:16px}
+.acts{display:flex;gap:14px;align-items:center;margin-top:4px}
+.skip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;padding:15px 30px;font-size:19px;font-weight:700;cursor:pointer}
+.yes{background:#fff;color:#111;border:none;border-radius:6px;padding:15px 36px;font-size:19px;font-weight:800;cursor:pointer}
+.skip:disabled,.yes:disabled{opacity:.35;cursor:default}
+.remote{font-size:14px;color:#a9a9a9}
+.dots{display:flex;gap:6px}
+.dots i{width:22px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);display:block}
+.dots i.on{background:#fff}
+.matchbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.72),rgba(0,0,0,.94) 70%)}
+.mtag{font-size:16px;font-weight:800;letter-spacing:.4em;color:var(--red)}
+.mtitle{font-family:"Bebas Neue",sans-serif;font-size:128px;line-height:.85;margin:0}
+.msub{font-size:20px;color:#e6e6e6}
+.mstat{display:flex;gap:28px;justify-content:center}
+.mstat div{font-size:14px;color:#bcbcbc;letter-spacing:.06em;text-transform:uppercase}
+.mstat b{display:block;font-size:34px;color:#fff;letter-spacing:0;font-variant-numeric:tabular-nums}
+.burst{position:absolute;left:50%;top:44%;width:0;height:0;z-index:1}
+.burst i{position:absolute;width:10px;height:22px;border-radius:2px;opacity:0;animation:fly 1.1s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.cards3{display:flex;gap:24px}
+.c3{width:300px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;text-align:left}
+.c3 .im{position:relative;height:168px}
+.c3 .im .tt{position:absolute;left:14px;bottom:10px;font-family:"Bebas Neue",sans-serif;font-size:32px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.c3 .bd{padding:14px;display:flex;flex-direction:column;gap:10px;font-size:15px;color:#d5d5d5}
+.c3 button{align-self:flex-start;background:#fff;color:#111;border:none;border-radius:6px;padding:9px 16px;font-weight:700;font-size:15px;cursor:pointer}
+.mark{position:absolute;right:16px;bottom:10px;z-index:5;font-size:12px;color:rgba(255,255,255,.55)}
 
-        .glass-card {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(10px);
-            border: 2px solid #DCECB2;
-            box-shadow: 8px 8px 0px #DCECB2;
-        }
-
-        .interactive-range {
-            -webkit-appearance: none;
-            width: 100%;
-            height: 12px;
-            border-radius: 10px;
-            background: #DCECB2;
-            outline: none;
-        }
-
-        .interactive-range::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 25px;
-            height: 25px;
-            border-radius: 50%;
-            background: #A8CF45;
-            cursor: pointer;
-            border: 3px solid #FFFFFF;
-            box-shadow: 0 0 10px rgba(0,0,0,0.2);
-        }
-    </style>
+/* ---------- Phone views ---------- */
+.ph{position:absolute;inset:0;padding:26px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.phk{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--red)}
+.pht{font-size:20px;font-weight:800;line-height:1.2}
+.phm{font-size:14px;color:#bdbdbd;line-height:1.45}
+.phcard{background:#151515;border:1px solid #262626;border-radius:16px;overflow:hidden}
+.phcard .im{position:relative;height:250px}
+.phcard .im .tt{position:absolute;left:14px;bottom:10px;font-family:"Bebas Neue",sans-serif;font-size:38px;line-height:.9;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.phcard .bd{padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#cfcfcf;line-height:1.4}
+.phbtns{display:flex;gap:10px;margin-top:auto}
+.phbtns button{flex:1;height:54px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.pno{background:#1d1d1d;border:1px solid #3a3a3a;color:#fff}
+.pyes{background:var(--teal);border:none;color:#05231c}
+.phbtns button:disabled{opacity:.35;cursor:default}
+.pjoin{background:var(--red);color:#fff;border:none;border-radius:999px;height:50px;font-size:16px;font-weight:700;cursor:pointer}
+.pstat{display:flex;align-items:center;gap:8px;border-radius:10px;padding:10px 12px;font-size:13px;background:#141414;border:1px solid #262626;color:#d7d7d7}
+.pstat.ok{background:rgba(70,211,181,.12);border-color:rgba(70,211,181,.5);color:#c6f6ea}
+.phfoot{font-size:12px;color:#8d8d8d;text-align:center}
+.bigcheck{width:74px;height:74px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;margin:30px auto 6px;box-shadow:0 0 0 10px rgba(229,9,20,.18)}
+</style>
 </head>
-<body class="flex h-screen overflow-hidden">
+<body>
+<main class="page">
+  <div class="kicker">Product case study · Feature concept</div>
+  <h1 class="title">Pick Together: decide what to watch in a few swipes, alone or together</h1>
+  <p class="sub">A decision feature concept for a Netflix-style streaming app. On your own, you set the mood and swipe through 5 picks: skip, maybe or watch. With others, everyone on the sofa sees why each title fits the group, talks it over, and swipes together with one remote. Built for households that share one profile.</p>
+  <div class="byline">By Pratheeksha Prakash · Unofficial concept, not affiliated with Netflix · All titles and artwork are fictional</div>
 
-    <aside class="w-72 bg-cardWarm border-r-4 border-accentLight flex flex-col h-full z-20 hidden md:flex shrink-0 shadow-xl relative">
-        <div class="p-8 border-b-2 border-accentLight border-dashed">
-            <h1 class="text-2xl font-heading font-extrabold text-accentPop flex items-center gap-3 tracking-tight">
-                <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-accentBrown shadow-md overflow-hidden">
-                    <svg viewBox="0 0 120 120" class="w-9 h-9" aria-label="Supertails logo" role="img">
-                        <rect width="120" height="120" fill="#A8CF45"></rect>
-                        <path d="M18 72 C22 48, 42 42, 58 50 C70 56, 84 56, 98 44 L104 48 L92 58 L88 96 L72 96 L74 82 L34 82 L36 96 L20 96 Z" fill="#FFFFFF"></path>
-                        <path d="M18 70 L8 48 L14 44 L24 66 Z" fill="#111111"></path>
-                        <path d="M82 42 L92 28 L104 34 L94 42 Z" fill="#FFFFFF"></path>
-                    </svg>
-                </span>
-                <span>Supertails</span>
-            </h1>
-        </div>
-        <nav class="flex-1 p-6 space-y-4 overflow-y-auto" id="sidebar-nav">
-            <a href="#intro" class="nav-link block px-4 py-3 rounded-xl text-textDark hover:bg-white hover:text-accentBrown transition-all duration-300 active">
-                <i class="fa-solid fa-rocket mr-3 w-5"></i> Introduction
-            </a>
-            <a href="#context" class="nav-link block px-4 py-3 rounded-xl text-textDark hover:bg-white hover:text-accentBrown transition-all duration-300">
-                <i class="fa-solid fa-chart-pie mr-3 w-5"></i> Market Context
-            </a>
-            <a href="#personas" class="nav-link block px-4 py-3 rounded-xl text-textDark hover:bg-white hover:text-accentBrown transition-all duration-300">
-                <i class="fa-solid fa-users mr-3 w-5"></i> Personas & Wins
-            </a>
-            <a href="#friction" class="nav-link block px-4 py-3 rounded-xl text-textDark hover:bg-white hover:text-accentBrown transition-all duration-300">
-                <i class="fa-solid fa-triangle-exclamation mr-3 w-5"></i> The Friction
-            </a>
-            <a href="#solution" class="nav-link block px-4 py-3 rounded-xl text-textDark hover:bg-white hover:text-accentBrown transition-all duration-300">
-                <i class="fa-solid fa-lightbulb mr-3 w-5"></i> Proposed Fixes
-            </a>
-            <a href="#execution" class="nav-link block px-4 py-3 rounded-xl text-textDark hover:bg-white hover:text-accentBrown transition-all duration-300">
-                <i class="fa-solid fa-list-check mr-3 w-5"></i> Execution
-            </a>
-        </nav>
-        <div class="p-6 border-t-2 border-accentLight border-dashed bg-white m-4 rounded-2xl">
-            <p class="text-sm font-bold">Pratheeksha Prakash</p>
-        </div>
-    </aside>
+  <div class="scen" aria-label="Demo switches"><div class="sg"><b>Profiles</b><button data-act="scenario" data-arg="shared">One shared family profile</button><button data-act="scenario" data-arg="separate">Separate profiles</button></div><div class="sg"><b>A/B group</b><button data-act="variant" data-arg="test">Test</button><button data-act="variant" data-arg="control">Control</button></div><div class="sg"><b>Connection</b><button data-act="conn" data-arg="fast">Fast</button><button data-act="conn" data-arg="slow">Slow</button></div><div class="sg"><b>Screen language</b><button data-act="ui" data-arg="en">English</button><button data-act="ui" data-arg="hi" lang="hi">हिंदी</button><button data-act="ui" data-arg="ml" lang="ml">മലയാളം</button></div><span id="scenNote"></span></div>
 
-    <main class="flex-1 h-full overflow-y-auto bg-bgWarm relative scroll-smooth" id="main-content">
-        
-        <section id="intro" class="min-h-screen flex items-center justify-center p-10 lg:p-20 relative">
-            <div class="absolute top-10 right-10 text-accentLight opacity-30 text-9xl transform rotate-12"><i class="fa-solid fa-paw"></i></div>
-            
-            <div class="max-w-4xl glass-card rounded-[40px] p-12 md:p-20 text-center relative z-10">
-                <div class="inline-block bg-accentBrown text-white px-6 py-2 rounded-full font-heading font-bold text-sm tracking-widest mb-8 shadow-md">
-                    PRODUCT BREAKDOWN
-                </div>
-                <h1 class="text-5xl md:text-7xl font-heading font-extrabold text-textDark leading-tight mb-6 tracking-tight">
-                    Decoding <span class="text-accentPop">Supertails</span>
-                </h1>
-                <p class="text-xl md:text-3xl text-gray-700 mb-10 leading-relaxed font-body">
-                    How India's full-stack pet care platform is winning — and where it needs to grow up.
-                </p>
-                
-                <div class="flex flex-col md:flex-row items-center justify-center gap-6 mt-12 border-t-2 border-dashed border-accentLight pt-8">
-                    <div class="w-16 h-16 rounded-full bg-accentPop text-white flex items-center justify-center text-2xl shadow-lg border-4 border-white">
-                        <i class="fa-solid fa-user"></i>
-                    </div>
-                    <div class="text-left">
-                        <p class="font-heading font-bold text-xl">Pratheeksha Prakash</p>
-                        <p class="text-accentBrown font-semibold"> Aspiring Product Manager</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <section class="stage" aria-label="Interactive prototype">
+    <div class="tvwrap">
+      <div class="tv"><div class="tv-inner" id="tvInner"><div class="screen" id="tv"></div></div></div>
+      <div class="stand"></div>
+      <div class="devlabel" id="tvlbl"></div>
+    </div>
+  </section>
 
-        <section id="context" class="min-h-screen p-10 lg:p-20 border-t-4 border-white">
-            <div class="max-w-6xl mx-auto">
-                <div class="mb-12">
-                    <h2 class="text-4xl font-heading font-extrabold text-textDark inline-block border-b-4 border-accentPop pb-2 mb-4">The Market Opportunity</h2>
-                    <p class="text-lg text-gray-700 max-w-3xl">Understanding the landscape Supertails operates in. The pet care market in India is exploding, driven primarily by a massive influx of new, inexperienced pet parents who need guidance as much as they need products.</p>
-                </div>
+  <div class="hintbar"><span id="hint"></span><button class="reset" data-act="reset">Reset demo</button></div>
+  <div id="sr" class="sr" aria-live="polite"></div>
+  <section class="metrics" aria-label="Analytics preview">
+    <div class="mhead"><h3>Analytics preview</h3><span>What this session would log, and the numbers the A/B test tracks</span></div>
+    <div class="kpis" id="kpis"></div>
+    <ol class="events" id="events"></ol>
+  </section>
+  <div class="guide" id="guide"></div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <div class="glass-card rounded-3xl p-8 flex flex-col justify-center items-center text-center">
-                        <i class="fa-solid fa-indian-rupee-sign text-4xl text-accentBrown mb-4"></i>
-                        <h3 class="text-6xl font-heading font-black text-accentPop mb-2">8K<span class="text-3xl">Cr</span></h3>
-                        <p class="font-bold text-xl mb-2">Market Size</p>
-                        <p class="text-gray-600">Growing at a massive 20% CAGR annually.</p>
-                    </div>
-                    
-                    <div class="glass-card rounded-3xl p-8 flex flex-col justify-center items-center">
-                        <p class="font-bold text-xl mb-4 text-center">First-Time Parents</p>
-                        <div class="chart-container w-full">
-                            <canvas id="marketChart"></canvas>
-                        </div>
-                        <p class="text-gray-600 text-center mt-4">Urban India is falling in love with pets.</p>
-                    </div>
+  <section class="why">
+    <div><h3>The problem</h3>Viewers spend about 12 minutes just looking for something to watch (Gracenote State of Play, 2026), even on their own. With others, moods clash and someone compromises. The families I spoke to share one profile, so the app can't tell who is on the sofa.</div>
+    <div><h3>What could go wrong</h3>Low use (Netflix removed Play Something for low use), a shared profile, kid safety, bad picks and slow setup. Each fix is in this prototype: a suggestion capped at once a day, no-name sofa chips, kid age bands, pre-filled setup, fit checks, a clean first round, 5 different picks, and a way back if the pick disappoints.</div>
+    <div><h3>How we'd measure it</h3>North star: evening TV sessions that end in a play of 10+ minutes. Also time to decide, decision success and repeat use. The analytics preview above shows each event as you click. Guardrails: solo viewing, completion of picked titles, and zero kid-safety errors.</div>
+    <div><h3>What we'd get</h3>For families: less scrolling, and everyone gets a say. For the business: more viewing, lower churn risk, and a new signal about who watches together, even on a shared profile.</div>
+  </section>
+  <p class="foot">Interactive prototype for portfolio use. Not a real product. Netflix is a trademark of Netflix, Inc.; this concept is not endorsed by or affiliated with Netflix.</p>
+</main>
 
-                    <div class="glass-card rounded-3xl p-8 flex flex-col justify-center items-center text-center">
-                        <i class="fa-solid fa-house-chimney-window text-4xl text-accentBrown mb-4"></i>
-                        <h3 class="text-6xl font-heading font-black text-accentPop mb-2">600K</h3>
-                        <p class="font-bold text-xl mb-2">Yearly Adoptions</p>
-                        <p class="text-gray-600">From college students to DINK couples.</p>
-                    </div>
-                </div>
+<script>
+(function () {
+  // ---------- Fictional catalogue ----------
+  var ALL = [
+    { key: 'monsoon', title: 'The Monsoon Files', meta: ['2025', 'U/A 16+', '2h 05m', 'Crime thriller'], why: 'You both finished Neon Harbour and Paper Lanterns, and this has the same slow-burn mystery.', hwhy: 'Your household finished Neon Harbour and Paper Lanterns, and this has the same slow-burn mystery.', anu: 94, rahul: 71, meera: 80, hh: 86, mins: 125, moods: ['Edge of my seat', 'Mind-bending', 'Scary'], audio: ['Hindi', 'English', 'Tamil', 'Telugu'], kidsOk: false },
+    { key: 'chai', title: 'Chai & Chaos', meta: ['2024', 'U/A 7+', 'Series', 'Comedy'], why: 'Light and quick, like the sitcoms you both rewatch on weeknights.', hwhy: 'Light and quick, like the sitcoms your household rewatches on weeknights.', anu: 88, rahul: 91, meera: 86, hh: 92, mins: 0, moods: ['Light & fun', 'Feel-good', 'Romantic'], audio: ['Hindi', 'English', 'Malayalam', 'Marathi'], kidsOk: true },
+    { key: 'orbit', title: 'Low Orbit', meta: ['2023', 'U/A 13+', '1h 52m', 'Sci-fi drama'], why: 'Rahul loves space dramas, and Anu rated The Long Signal highly.', hwhy: 'Your household finished two space dramas this month, and this one is under 2 hours.', anu: 76, rahul: 93, meera: 70, hh: 81, mins: 112, moods: ['Mind-bending', 'Edge of my seat', 'Action-packed', 'Emotional'], audio: ['English', 'Hindi', 'Tamil', 'Telugu', 'Kannada'], kidsOk: false },
+    { key: 'innings', title: 'Second Innings', meta: ['2025', 'U', '1h 58m', 'Sports drama'], why: 'A feel-good pick that fits inside your 2-hour window.', hwhy: 'A feel-good sports drama, like the ones your household gave a thumbs-up.', anu: 82, rahul: 85, meera: 90, hh: 88, mins: 118, moods: ['Feel-good', 'Light & fun', 'Emotional', 'Action-packed'], audio: ['Hindi', 'English', 'Malayalam', 'Tamil', 'Bengali'], kidsOk: true },
+    { key: 'ferry', title: 'The Last Ferry', meta: ['2022', 'U/A 13+', '1h 47m', 'Drama'], why: 'Award-winning, with audio in both your languages.', hwhy: 'Award-winning, with Malayalam audio and English subtitles for everyone.', anu: 90, rahul: 68, meera: 88, hh: 84, mins: 107, moods: ['Feel-good', 'Emotional', 'Romantic'], audio: ['Malayalam', 'English', 'Hindi', 'Tamil'], kidsOk: false },
+    { key: 'kites', title: 'Kite Season', meta: ['2024', 'U', '1h 41m', 'Family comedy'], why: 'A warm family comedy, and you both rated Second Innings highly.', hwhy: 'A warm family comedy, the kind your household finishes together.', anu: 80, rahul: 84, meera: 92, hh: 90, mins: 101, moods: ['Light & fun', 'Feel-good'], audio: ['Hindi', 'Malayalam', 'English', 'Tamil', 'Bengali'], kidsOk: true },
+    { key: 'spice', title: 'Tadka Tuesdays', meta: ['2026', 'U', 'Series', 'Cooking show'], why: 'Short episodes, and Anu watches cooking shows on weeknights.', hwhy: 'Short episodes, and your household watches cooking shows on weeknights.', anu: 87, rahul: 74, meera: 84, hh: 85, mins: 0, moods: ['Light & fun', 'Feel-good'], audio: ['Hindi', 'English', 'Malayalam', 'Kannada', 'Marathi'], kidsOk: true, promo: true },
+    { key: 'tides', title: 'Tidewater', meta: ['2025', 'U/A 13+', '1h 56m', 'Mystery'], why: 'A coastal mystery from the director of The Monsoon Files.', hwhy: 'A coastal mystery set in Kerala, from the director of The Monsoon Files.', anu: 85, rahul: 79, meera: 76, hh: 83, mins: 116, moods: ['Edge of my seat', 'Scary', 'Mind-bending'], audio: ['Malayalam', 'English', 'Hindi', 'Telugu'], kidsOk: false },
+    { key: 'circuit', title: 'Robo Recess', meta: ['2023', 'U/A 7+', '1h 34m', 'Animated adventure'], why: 'An animated adventure that adults rate highly too.', hwhy: 'An animated adventure that the grown-ups in your household rated highly too.', anu: 72, rahul: 80, meera: 88, hh: 79, mins: 94, moods: ['Light & fun', 'Action-packed', 'Mind-bending'], audio: ['Hindi', 'English', 'Tamil', 'Telugu', 'Malayalam', 'Kannada', 'Bengali', 'Marathi'], kidsOk: true },
+    { key: 'peaks', title: 'Cloudline', meta: ['2022', 'U', '2h 12m', 'Nature documentary'], why: 'Rahul loves nature documentaries, and this one is beautifully shot.', hwhy: 'Your household finishes nature documentaries, and this one is beautifully shot.', anu: 78, rahul: 88, meera: 82, hh: 80, mins: 132, moods: ['Feel-good', 'Mind-bending', 'Emotional'], audio: ['English', 'Hindi', 'Bengali'], kidsOk: true }
+  ];
+  var ROW = ['harbour', 'lanterns', 'monsoon', 'orbit', 'chai', 'ferry'];
+  var ROWNAMES = { harbour: 'Neon Harbour', lanterns: 'Paper Lanterns', monsoon: 'The Monsoon Files', orbit: 'Low Orbit', chai: 'Chai & Chaos', ferry: 'The Last Ferry' };
 
-                <div class="mt-16 glass-card rounded-3xl p-10">
-                    <h3 class="text-3xl font-heading font-bold text-accentBrown mb-8">What They Are Building</h3>
-                    <p class="text-xl font-bold mb-6 text-accentPop">It’s not just a pet store.</p>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="flex gap-4 items-start bg-white p-6 rounded-2xl border border-accentLight">
-                            <div class="bg-cardWarm p-3 rounded-lg text-accentPop"><i class="fa-solid fa-layer-group text-xl"></i></div>
-                            <div>
-                                <h4 class="font-bold text-lg">Full-Stack Ecosystem</h4>
-                                <p class="text-gray-600 mt-1">E-commerce + online vet consults + clinics.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-4 items-start bg-white p-6 rounded-2xl border border-accentLight">
-                            <div class="bg-cardWarm p-3 rounded-lg text-accentPop"><i class="fa-solid fa-stethoscope text-xl"></i></div>
-                            <div>
-                                <h4 class="font-bold text-lg">High-Margin Telehealth</h4>
-                                <p class="text-gray-600 mt-1">Vet consultations act as a crucial trust signal.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-4 items-start bg-white p-6 rounded-2xl border border-accentLight">
-                            <div class="bg-cardWarm p-3 rounded-lg text-accentPop"><i class="fa-solid fa-rotate-left text-xl"></i></div>
-                            <div>
-                                <h4 class="font-bold text-lg">Recurring Revenue</h4>
-                                <p class="text-gray-600 mt-1">Subscriptions for essentials like kibble and litter.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-4 items-start bg-accentBrown text-white p-6 rounded-2xl shadow-lg">
-                            <div class="bg-white/20 p-3 rounded-lg text-white"><i class="fa-solid fa-heart text-xl"></i></div>
-                            <div>
-                                <h4 class="font-bold text-lg">The Real Bet</h4>
-                                <p class="text-white/80 mt-1">Capturing LTV across a 12–15 year pet lifecycle.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  // ---------- Illustrated key art (SVG) ----------
+  var uid = 0;
+  function rng(seed) { var s = seed; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+  function art(key) {
+    var id = 'k' + (++uid), r, i, o = '';
+    var P = {
+      monsoon: ['#0a1a2e', '#1f4f7d'], chai: ['#2a0f05', '#c0561d'], orbit: ['#01060a', '#0e3a35'],
+      innings: ['#120d03', '#6e5410'], ferry: ['#140c22', '#e07a4c'], kettle: ['#160a1d', '#7a2f46'],
+      harbour: ['#060714', '#2b1a52'], lanterns: ['#1a0406', '#7d1a12'],
+      kites: ['#0f2a4a', '#f08a3c'], spice: ['#1a0b05', '#5a1d0a'], tides: ['#020a14', '#0d3b4f'], circuit: ['#0b0820', '#3a2a7a'], peaks: ['#0a1424', '#6a87a8']
+    }[key];
+    var head = '<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>' +
+      '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + P[0] + '"/><stop offset="1" stop-color="' + P[1] + '"/></linearGradient>' +
+      '<radialGradient id="' + id + 'v" cx=".5" cy=".45" r=".8"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>' +
+      '<radialGradient id="' + id + 'g"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+      '<filter id="' + id + 'n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer></filter>' +
+      '</defs><rect width="800" height="600" fill="url(#' + id + 'b)"/>';
+    var tail = '<rect width="800" height="600" filter="url(#' + id + 'n)"/><rect width="800" height="600" fill="url(#' + id + 'v)"/></svg>';
+    if (key === 'monsoon') {
+      r = rng(7);
+      for (i = 0; i < 16; i++) { var w = 40 + r() * 50, h = 120 + r() * 260, x = i * 52 - 10; o += '<rect x="' + x + '" y="' + (600 - h) + '" width="' + w + '" height="' + h + '" fill="#06101c"/>';
+        for (var j = 0; j < 6; j++) if (r() > .55) o += '<rect x="' + (x + 8 + r() * (w - 18)) + '" y="' + (600 - h + 14 + j * 36) + '" width="6" height="9" fill="#f2b544" opacity="' + (.4 + r() * .6) + '"/>'; }
+      o += '<g stroke="#a9cdf2" stroke-opacity=".35" stroke-width="1.6">';
+      for (i = 0; i < 120; i++) { var rx = r() * 900, ry = r() * 600; o += '<line x1="' + rx + '" y1="' + ry + '" x2="' + (rx - 22) + '" y2="' + (ry + 70) + '"/>'; }
+      o += '</g><path d="M460 400a70 70 0 0 1 140 0z" fill="#c4232c"/><line x1="530" y1="400" x2="530" y2="470" stroke="#111" stroke-width="5"/><rect x="514" y="410" width="32" height="96" rx="12" fill="#05090f"/>';
+    } else if (key === 'chai') {
+      o += '<circle cx="400" cy="330" r="250" fill="#f6a04d" opacity=".18"/><ellipse cx="400" cy="470" rx="230" ry="34" fill="#f1e3cf" opacity=".9"/>' +
+        '<path d="M250 300h300v40c0 90-67 140-150 140s-150-50-150-140z" fill="#f6ecdd"/><ellipse cx="400" cy="300" rx="150" ry="26" fill="#7a3a17"/>' +
+        '<path d="M548 320c56-6 70 70 6 84" fill="none" stroke="#f6ecdd" stroke-width="18"/>' +
+        '<g fill="none" stroke="#fff3e2" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"><path d="M350 250c-30-40 30-60 0-110"/><path d="M410 240c-30-40 30-60 0-120"/><path d="M470 250c-30-40 30-60 0-100"/></g>';
+      r = rng(3); for (i = 0; i < 22; i++) o += '<circle cx="' + (r() * 800) + '" cy="' + (r() * 260) + '" r="' + (2 + r() * 4) + '" fill="#ffd9a8" opacity=".6"/>';
+    } else if (key === 'orbit') {
+      r = rng(11); for (i = 0; i < 160; i++) o += '<circle cx="' + (r() * 800) + '" cy="' + (r() * 600) + '" r="' + (r() * 1.6 + .3) + '" fill="#fff" opacity="' + (.3 + r() * .7) + '"/>';
+      o += '<defs><linearGradient id="' + id + 'p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe3c8"/><stop offset=".5" stop-color="#145a52"/><stop offset="1" stop-color="#03110f"/></linearGradient></defs>' +
+        '<circle cx="330" cy="980" r="620" fill="url(#' + id + 'p)"/><circle cx="330" cy="980" r="632" fill="none" stroke="#9ef0da" stroke-opacity=".5" stroke-width="6"/>' +
+        '<g transform="translate(560 170) rotate(-18)"><rect x="-10" y="-12" width="20" height="24" fill="#dfe8e6"/><rect x="-70" y="-6" width="56" height="12" fill="#5fb6a6"/><rect x="14" y="-6" width="56" height="12" fill="#5fb6a6"/></g>';
+    } else if (key === 'innings') {
+      o += '<ellipse cx="400" cy="640" rx="520" ry="170" fill="#1f4d1c"/><rect x="320" y="470" width="160" height="200" fill="#c9b27a" opacity=".55"/>' +
+        '<g stroke="#f4ead0" stroke-width="7"><line x1="378" y1="500" x2="378" y2="430"/><line x1="400" y1="500" x2="400" y2="430"/><line x1="422" y1="500" x2="422" y2="430"/></g>' +
+        '<g stroke="#2a2a1a" stroke-width="10"><line x1="110" y1="600" x2="140" y2="150"/><line x1="690" y1="600" x2="660" y2="150"/></g>' +
+        '<rect x="100" y="120" width="90" height="46" rx="4" fill="#fff8d6"/><rect x="610" y="120" width="90" height="46" rx="4" fill="#fff8d6"/>' +
+        '<circle cx="145" cy="143" r="150" fill="url(#' + id + 'g)" opacity=".5"/><circle cx="655" cy="143" r="150" fill="url(#' + id + 'g)" opacity=".5"/><circle cx="470" cy="420" r="11" fill="#c4232c"/>';
+    } else if (key === 'ferry') {
+      o += '<circle cx="400" cy="320" r="110" fill="#ffd08a"/><rect y="350" width="800" height="250" fill="#1d1430"/>' +
+        '<g stroke="#ffcf8c" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"><line x1="320" y1="385" x2="480" y2="385"/><line x1="340" y1="410" x2="460" y2="410"/><line x1="360" y1="438" x2="440" y2="438"/><line x1="375" y1="468" x2="425" y2="468"/></g>' +
+        '<path d="M180 350h300l-30 34H210z" fill="#0b0712"/><rect x="250" y="312" width="150" height="38" fill="#0b0712"/><rect x="300" y="282" width="16" height="30" fill="#0b0712"/>';
+    } else if (key === 'kettle') {
+      r = rng(21);
+      o += '<path d="M0 150 Q400 230 800 140" fill="none" stroke="#f6c27a" stroke-opacity=".5" stroke-width="2"/>';
+      for (i = 0; i < 22; i++) { var lx = i * 38 + 10, ly = 150 + Math.sin(i / 21 * Math.PI) * 40; o += '<circle cx="' + lx + '" cy="' + (ly + 6) + '" r="5" fill="#ffd08a"/><circle cx="' + lx + '" cy="' + (ly + 6) + '" r="16" fill="url(#' + id + 'g)" opacity=".35"/>'; }
+      var hx = [0, 150, 290, 450, 590, 700], hw = [150, 140, 160, 140, 110, 120], hh = [260, 300, 240, 320, 280, 250];
+      for (i = 0; i < 6; i++) { var y0 = 600 - hh[i]; o += '<path d="M' + hx[i] + ' ' + y0 + 'l' + (hw[i] / 2) + ' -60l' + (hw[i] / 2) + ' 60z" fill="#12081a"/><rect x="' + hx[i] + '" y="' + y0 + '" width="' + hw[i] + '" height="' + hh[i] + '" fill="#12081a"/>';
+        for (var k = 0; k < 4; k++) if (r() > .35) o += '<rect x="' + (hx[i] + 20 + (k % 2) * (hw[i] / 2 - 10)) + '" y="' + (y0 + 30 + Math.floor(k / 2) * 70) + '" width="34" height="40" fill="#ffb867" opacity="' + (.55 + r() * .45) + '"/>'; }
+    } else if (key === 'harbour') {
+      o += '<rect y="380" width="800" height="220" fill="#07061a"/><g stroke-width="4" stroke-linecap="round">' +
+        '<line x1="120" y1="420" x2="360" y2="420" stroke="#ff4fd8" stroke-opacity=".7"/><line x1="160" y1="450" x2="320" y2="450" stroke="#ff4fd8" stroke-opacity=".4"/>' +
+        '<line x1="440" y1="430" x2="700" y2="430" stroke="#4fd8ff" stroke-opacity=".7"/><line x1="480" y1="462" x2="660" y2="462" stroke="#4fd8ff" stroke-opacity=".4"/></g>' +
+        '<rect x="140" y="240" width="200" height="140" fill="#100c2a"/><rect x="160" y="260" width="160" height="26" fill="#ff4fd8" opacity=".85"/><rect x="460" y="200" width="220" height="180" fill="#100c2a"/><rect x="480" y="222" width="180" height="26" fill="#4fd8ff" opacity=".85"/>';
+    } else if (key === 'kites') {
+      o += '<circle cx="640" cy="130" r="70" fill="#ffd08a" opacity=".85"/>';
+      var kc = ['#e63946', '#f4a261', '#2a9d8f', '#ffd166', '#8ecae6'], kx = [160, 330, 480, 610, 250], ky = [150, 240, 120, 300, 380], ks = [70, 54, 62, 46, 40];
+      for (i = 0; i < 5; i++) { var KX = kx[i], KY = ky[i], KS = ks[i];
+        o += '<line x1="' + KX + '" y1="' + KY + '" x2="400" y2="640" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>' +
+          '<path d="M' + KX + ' ' + (KY - KS) + 'L' + (KX + KS * .7) + ' ' + KY + 'L' + KX + ' ' + (KY + KS) + 'L' + (KX - KS * .7) + ' ' + KY + 'z" fill="' + kc[i] + '"/>' +
+          '<path d="M' + KX + ' ' + (KY + KS) + 'q20 40 -10 80q-25 35 10 70" fill="none" stroke="' + kc[i] + '" stroke-width="3"/>'; }
+      o += '<path d="M0 520 Q200 470 400 510 T800 500 V600 H0z" fill="#0b1a2c"/>';
+    } else if (key === 'spice') {
+      var sc = ['#f2b705', '#d62828', '#2d6a4f', '#e76f51', '#8d5524'], sx = [210, 400, 590, 300, 500], sy = [380, 400, 380, 500, 510];
+      for (i = 0; i < 5; i++) o += '<ellipse cx="' + sx[i] + '" cy="' + (sy[i] + 22) + '" rx="96" ry="26" fill="#0e0603" opacity=".8"/><ellipse cx="' + sx[i] + '" cy="' + sy[i] + '" rx="90" ry="30" fill="#c9a27a"/><ellipse cx="' + sx[i] + '" cy="' + (sy[i] - 4) + '" rx="74" ry="22" fill="' + sc[i] + '"/>';
+      o += '<g fill="none" stroke="#fff3e2" stroke-opacity=".4" stroke-width="8" stroke-linecap="round"><path d="M360 300c-30-40 30-60 0-110"/><path d="M440 290c-30-40 30-60 0-120"/></g>';
+      r = rng(9); for (i = 0; i < 30; i++) o += '<circle cx="' + (150 + r() * 500) + '" cy="' + (180 + r() * 140) + '" r="' + (2 + r() * 3) + '" fill="#ffb347" opacity=".7"/>';
+    } else if (key === 'tides') {
+      o += '<circle cx="580" cy="150" r="60" fill="#e8f1ff" opacity=".9"/><circle cx="580" cy="150" r="140" fill="url(#' + id + 'g)" opacity=".25"/>' +
+        '<path d="M165 232L-40 300L-40 340z" fill="#fff3c4" opacity=".22"/><rect x="150" y="250" width="30" height="170" fill="#0b1d26"/><path d="M140 250h50l-25 -36z" fill="#0b1d26"/>';
+      for (i = 0; i < 7; i++) { var wy = 420 + i * 28; o += '<path d="M0 ' + wy + ' Q100 ' + (wy - 20) + ' 200 ' + wy + ' T400 ' + wy + ' T600 ' + wy + ' T800 ' + wy + ' V600 H0z" fill="#062a3a" opacity="' + (.35 + i * .08) + '"/>'; }
+      o += '<g stroke="#e8f1ff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"><line x1="520" y1="430" x2="640" y2="430"/><line x1="545" y1="455" x2="615" y2="455"/></g>';
+    } else if (key === 'circuit') {
+      r = rng(13); for (i = 0; i < 60; i++) o += '<circle cx="' + (r() * 800) + '" cy="' + (r() * 330) + '" r="' + (r() * 2 + .5) + '" fill="#fff" opacity="' + (.3 + r() * .6) + '"/>';
+      o += '<line x1="400" y1="150" x2="400" y2="210" stroke="#cfd8ff" stroke-width="6"/><circle cx="400" cy="142" r="14" fill="#ff5d73"/>' +
+        '<rect x="270" y="210" width="260" height="200" rx="40" fill="#cfd8ff"/><rect x="300" y="250" width="200" height="110" rx="26" fill="#1a1440"/>' +
+        '<circle cx="355" cy="305" r="22" fill="#6ff2ff"/><circle cx="445" cy="305" r="22" fill="#6ff2ff"/><path d="M370 335q30 18 60 0" fill="none" stroke="#6ff2ff" stroke-width="6" stroke-linecap="round"/>' +
+        '<rect x="300" y="420" width="200" height="140" rx="28" fill="#aab6f0"/><circle cx="400" cy="480" r="22" fill="#ffd166"/>';
+    } else if (key === 'peaks') {
+      o += '<circle cx="560" cy="170" r="64" fill="#ffe2a8" opacity=".9"/>' +
+        '<path d="M-20 600 L180 260 L320 440 L470 230 L700 520 L820 380 V600z" fill="#2d4466"/>' +
+        '<path d="M180 260 L215 320 L190 310 L170 330 L150 300z M470 230 L515 300 L480 290 L455 315 L430 290z" fill="#f2f6ff"/>' +
+        '<path d="M-20 600 L120 430 L260 560 L420 400 L620 600z" fill="#1a2a44"/>';
+      for (i = 0; i < 3; i++) o += '<ellipse cx="' + (160 + i * 240) + '" cy="' + (360 + (i % 2) * 40) + '" rx="120" ry="26" fill="#fff" opacity=".18"/>';
+    } else if (key === 'lanterns') {
+      r = rng(5); for (i = 0; i < 26; i++) { var cx = r() * 800, cy = 80 + r() * 460, s = 10 + r() * 22; o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (s * 2.6) + '" fill="#ffb15a" opacity=".12"/><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + s + '" ry="' + (s * 1.25) + '" fill="#ff9d3a" opacity="' + (.6 + r() * .4) + '"/>'; }
+    }
+    return head + o + tail;
+  }
 
-        <section id="personas" class="min-h-screen p-10 lg:p-20 border-t-4 border-white bg-cardWarm">
-            <div class="max-w-6xl mx-auto">
-                <div class="mb-12">
-                    <h2 class="text-4xl font-heading font-extrabold text-textDark inline-block border-b-4 border-accentPop pb-2 mb-4">Who Uses Supertails?</h2>
-                    <p class="text-lg text-gray-700 max-w-3xl">To understand the product wins, we must look at who the product serves. Supertails caters heavily to the anxieties and needs of new pet parents.</p>
-                </div>
+  // ---------- State ----------
+  // Demo switches (outside the TV): profile setup, A/B group, connection speed, screen language
+  var PROFILE = 'shared', VARIANT = 'test', LITE = false, UI = 'en', ROUND = 5;
+  var RANK = { 'U': 0, 'U/A 7+': 1, 'U/A 13+': 2, 'U/A 16+': 3, 'A': 4 };
+  var KIDMAX = { u7: 0, '7-12': 1, '13': 2 }, KIDAGE = { u7: 'Under 7', '7-12': '7–12', '13': '13+' }, KIDARG = { 'Under 7': 'u7', '7–12': '7-12', '13+': '13' };
+  var SUBS_ALL = ['English', 'Hindi', 'Tamil', 'Telugu', 'Malayalam', 'Kannada', 'Bengali', 'Marathi'];
+  var SUBS = { peaks: ['English', 'Hindi', 'Bengali', 'Tamil'], monsoon: ['English', 'Hindi', 'Tamil', 'Telugu', 'Malayalam'] };
+  var EP = { chai: 22, spice: 24 };
+  var BYKEY = {};
+  ALL.forEach(function (t) { BYKEY[t.key] = t; t.subs = SUBS[t.key] || SUBS_ALL; t.ep = EP[t.key] || 0; t.rank = RANK[t.meta[1]]; });
+  var MAIN_MOODS = ['Light & fun', 'Feel-good', 'Edge of my seat', 'Mind-bending', 'Emotional'], MORE_MOODS = ['Romantic', 'Action-packed', 'Scary'];
+  var LANGS = ['Any language', 'Hindi', 'English', 'Tamil', 'Telugu', 'Malayalam', 'Kannada', 'Bengali', 'Marathi'];
+  var TIMES = ['Under 1 hr', '1 to 2 hrs', 'Any length'], ADULTS = ['Just me', '2 adults', '3+ adults'];
+  var SETTINGS = ['adults', 'rahul', 'meera', 'elders', 'kids', 'kidAge', 'mood', 'lang', 'langMode', 'langStrict'];
+  function defaults() { return { adults: 1, rahul: false, meera: false, elders: false, kids: false, kidAge: '7-12', mood: 'Light & fun', lang: 'Malayalam', langMode: 'either', langStrict: false }; }
+  var LAST = defaults();
+  var MEM = {}, SAVED = [], NUDGE = { shownToday: false, dismissals: 0 };
+  var LOG = [], T0 = Date.now(), nudgeTimer = null;
+  var S;
+  function fresh() {
+    var o = defaults();
+    o.screen = 'home'; o.guest = false; o.time = 'Any length'; o.timeGuessed = true; o.moreMoods = false; o.langOpen = false; o.moodNote = '';
+    o.order = []; o.stretch = {}; o.round = 0; o.idx = 0; o.seen = 0; o.picks = 0; o.shortlist = []; o.matchKey = ''; o.matchBy = ''; o.note = ''; o.flagged = {};
+    o.nudge = false; o.nudgeChecked = false; o.openedAt = 0; o.startedAt = 0; o.firstCardMs = null; o.decidedMs = null; o.outcome = '';
+    o.saved = true; o.qualified = false; o.heard = ''; o.offerSave = false; o.animKey = '';
+    return o;
+  }
+  S = fresh();
+  function shared() { return PROFILE === 'shared'; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function fmt(ms) { var s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function joinNames(n) { return n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' & ' + n[n.length - 1]; }
+  function log(name, detail) { LOG.unshift({ t: Date.now() - T0, name: name, detail: detail || '' }); if (LOG.length > 60) LOG.pop(); }
+  function guessTime() { var h = new Date().getHours(); return h >= 23 || h < 5 ? 'Under 1 hr' : h >= 21 ? '1 to 2 hrs' : 'Any length'; }
+  function clock() { var d = new Date(), h = d.getHours(); return (h % 12 || 12) + ':' + ('0' + d.getMinutes()).slice(-2) + (h < 12 ? ' am' : ' pm'); }
+  function apply(src) { SETTINGS.forEach(function (k) { S[k] = src[k]; }); }
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                    
-                    <div class="bg-white rounded-[30px] p-8 shadow-lg border-2 border-accentLight">
-                        <div class="flex space-x-2 mb-8 bg-bgWarm p-2 rounded-xl">
-                            <button onclick="switchPersona('aryan')" id="btn-aryan" class="flex-1 py-3 px-4 rounded-lg font-bold transition-all duration-300 bg-accentBrown text-white shadow-md">
-                                <i class="fa-solid fa-cat mr-2"></i> Aryan
-                            </button>
-                            <button onclick="switchPersona('couple')" id="btn-couple" class="flex-1 py-3 px-4 rounded-lg font-bold text-gray-500 hover:bg-white transition-all duration-300">
-                                <i class="fa-solid fa-dog mr-2"></i> Mridul & Vaishali
-                            </button>
-                        </div>
+  // ---------- Screen language (main screen text and chips; titles and reasons stay as published) ----------
+  var TX = {
+    hi: { 'Pick together': 'साथ मिलकर चुनें', 'PICK TOGETHER': 'साथ मिलकर चुनें', "Who's on the sofa tonight?": 'आज सोफ़े पर कौन है?', "Who's watching tonight?": 'आज कौन देख रहा है?', Who: 'कौन', Mood: 'मूड', Time: 'समय', Language: 'भाषा', 'Kids’ age': 'बच्चों की उम्र', 'Start picking': 'चुनना शुरू करें', Skip: 'छोड़ें', Maybe: 'शायद', 'Watch this': 'यही देखें', 'WHY THIS PICK': 'यह क्यों चुना', 'Same as last time': 'पिछली बार जैसा', "IT'S A MATCH": 'तय हो गया!', 'Play now': 'अभी चलाएँ', 'Keep picking': 'और देखें', 'Start over': 'फिर से शुरू करें', 'Your shortlist': 'आपकी शॉर्टलिस्ट', 'Nothing clicked this time': 'इस बार कुछ पसंद नहीं आया', 'Show 5 different': '5 अलग दिखाएँ', 'Change the mood': 'मूड बदलें', 'Pick the closest for us': 'हमारे लिए सबसे करीबी चुनें', 'Still deciding what to watch?': 'अभी तय नहीं हुआ कि क्या देखें?', 'Not now': 'अभी नहीं', Change: 'बदलें', 'More moods': 'और मूड', 'Fewer moods': 'कम मूड', 'Decide from shortlist': 'शॉर्टलिस्ट से चुनें', 'Keep swiping': 'आगे देखें', 'Audio or subtitles': 'आवाज़ या सबटाइटल', 'Audio only': 'सिर्फ़ आवाज़', 'Must have it': 'ज़रूरी है', Done: 'हो गया', 'Guessed from the time': 'समय के हिसाब से अनुमान', 'saved for your household': 'आपके घर के लिए सेव', 'Deciding for': 'तय करने में', Shortlist: 'शॉर्टलिस्ट', Elders: 'बुज़ुर्ग', Kids: 'बच्चे', Guest: 'मेहमान',
+      'No names needed. Kids, elders, mood, time and language shape tonight’s picks; who watches together is learned over time.': 'नाम की ज़रूरत नहीं। बच्चे, बुज़ुर्ग, मूड, समय और भाषा से आज की पसंद तय होती है; कौन साथ देखता है, यह धीरे-धीरे सीखा जाता है।',
+      'Light & fun': 'हल्का-फुल्का', 'Feel-good': 'दिल खुश', Romantic: 'रोमांटिक', Emotional: 'भावुक', 'Edge of my seat': 'रोमांचक', 'Action-packed': 'एक्शन से भरपूर', 'Mind-bending': 'दिमाग़ घुमाने वाला', Scary: 'डरावना',
+      'Under 1 hr': '1 घंटे से कम', '1 to 2 hrs': '1–2 घंटे', 'Any length': 'कितना भी', '1 adult': '1 बड़ा', 'Just me': 'सिर्फ़ मैं', '2 adults': '2 बड़े', '3+ adults': '3+ बड़े', '+ Elders': '+ बुज़ुर्ग', '+ Kids': '+ बच्चे', '+ Guest': '+ मेहमान', 'Under 7': '7 से कम', 'Any language': 'कोई भी भाषा', Hindi: 'हिंदी', English: 'अंग्रेज़ी', Tamil: 'तमिल', Telugu: 'तेलुगु', Malayalam: 'मलयालम', Kannada: 'कन्नड़', Bengali: 'बांग्ला', Marathi: 'मराठी' },
+    ml: { 'Pick together': 'ഒരുമിച്ച് തിരഞ്ഞെടുക്കാം', 'PICK TOGETHER': 'ഒരുമിച്ച് തിരഞ്ഞെടുക്കാം', "Who's on the sofa tonight?": 'ഇന്ന് സോഫയിൽ ആരൊക്കെ?', "Who's watching tonight?": 'ഇന്ന് ആരൊക്കെ കാണുന്നു?', Who: 'ആരൊക്കെ', Mood: 'മൂഡ്', Time: 'സമയം', Language: 'ഭാഷ', 'Kids’ age': 'കുട്ടികളുടെ പ്രായം', 'Start picking': 'തിരഞ്ഞെടുക്കാൻ തുടങ്ങാം', Skip: 'ഒഴിവാക്കുക', Maybe: 'ഒരുപക്ഷേ', 'Watch this': 'ഇത് കാണാം', 'WHY THIS PICK': 'എന്തുകൊണ്ട് ഇത്', 'Same as last time': 'കഴിഞ്ഞ തവണത്തെ പോലെ', "IT'S A MATCH": 'തീരുമാനമായി!', 'Play now': 'ഇപ്പോൾ കാണാം', 'Keep picking': 'ഇനിയും നോക്കാം', 'Start over': 'വീണ്ടും തുടങ്ങാം', 'Your shortlist': 'നിങ്ങളുടെ ഷോർട്ട്‌ലിസ്റ്റ്', 'Nothing clicked this time': 'ഇത്തവണ ഒന്നും ഇഷ്ടപ്പെട്ടില്ല', 'Show 5 different': 'വേറെ 5 എണ്ണം കാണിക്കൂ', 'Change the mood': 'മൂഡ് മാറ്റാം', 'Pick the closest for us': 'ഏറ്റവും അടുത്തത് തിരഞ്ഞെടുക്കൂ', 'Still deciding what to watch?': 'എന്ത് കാണണമെന്ന് ഇനിയും തീരുമാനിച്ചില്ലേ?', 'Not now': 'ഇപ്പോൾ വേണ്ട', Change: 'മാറ്റുക', 'More moods': 'കൂടുതൽ മൂഡുകൾ', 'Fewer moods': 'കുറച്ച് മൂഡുകൾ', 'Decide from shortlist': 'ഷോർട്ട്‌ലിസ്റ്റിൽ നിന്ന് തിരഞ്ഞെടുക്കാം', 'Keep swiping': 'തുടർന്ന് നോക്കാം', 'Audio or subtitles': 'ശബ്ദം അല്ലെങ്കിൽ സബ്ടൈറ്റിൽ', 'Audio only': 'ശബ്ദം മാത്രം', 'Must have it': 'നിർബന്ധം', Done: 'ശരി', 'Guessed from the time': 'സമയം നോക്കി ഊഹിച്ചത്', 'saved for your household': 'നിങ്ങളുടെ വീടിനായി സേവ് ചെയ്തത്', 'Deciding for': 'തീരുമാനിക്കാൻ', Shortlist: 'ഷോർട്ട്‌ലിസ്റ്റ്', Elders: 'പ്രായമായവർ', Kids: 'കുട്ടികൾ', Guest: 'അതിഥി',
+      'No names needed. Kids, elders, mood, time and language shape tonight’s picks; who watches together is learned over time.': 'പേരുകൾ വേണ്ട. കുട്ടികൾ, പ്രായമായവർ, മൂഡ്, സമയം, ഭാഷ എന്നിവ നോക്കിയാണ് ഇന്നത്തെ തിരഞ്ഞെടുപ്പുകൾ; ആരൊക്കെ ഒരുമിച്ച് കാണുന്നു എന്നത് പതിയെ പഠിക്കും.',
+      'Light & fun': 'ലഘുവും രസകരവും', 'Feel-good': 'മനസ്സ് നിറയ്ക്കുന്നത്', Romantic: 'പ്രണയം', Emotional: 'വൈകാരികം', 'Edge of my seat': 'ത്രില്ലർ', 'Action-packed': 'ആക്ഷൻ', 'Mind-bending': 'ചിന്തിപ്പിക്കുന്നത്', Scary: 'പേടിപ്പെടുത്തുന്നത്',
+      'Under 1 hr': '1 മണിക്കൂറിൽ താഴെ', '1 to 2 hrs': '1–2 മണിക്കൂർ', 'Any length': 'എത്രയായാലും', '1 adult': '1 മുതിർന്നയാൾ', 'Just me': 'ഞാൻ മാത്രം', '2 adults': '2 മുതിർന്നവർ', '3+ adults': '3+ മുതിർന്നവർ', '+ Elders': '+ പ്രായമായവർ', '+ Kids': '+ കുട്ടികൾ', '+ Guest': '+ അതിഥി', 'Under 7': '7-ൽ താഴെ', 'Any language': 'ഏത് ഭാഷയും', Hindi: 'ഹിന്ദി', English: 'ഇംഗ്ലീഷ്', Tamil: 'തമിഴ്', Telugu: 'തെലുങ്ക്', Malayalam: 'മലയാളം', Kannada: 'കന്നഡ', Bengali: 'ബംഗാളി', Marathi: 'മറാഠി' }
+  };
+  function L(s) { return (UI !== 'en' && TX[UI][s]) || s; }
 
-                        <div id="content-aryan" class="persona-content block">
-                            <img src="https://image.pollinations.ai/prompt/A%20handsome%2021%20year%20old%20Indian%20guy%20in%20a%20blue%20hoodie%20playing%20with%20a%20small%20orange%20kitten%20in%20a%20modern%20bedroom,%20bright,%208k%20resolution?width=800&height=400&nologo=true" alt="Aryan with his orange cat" class="w-full h-48 object-cover object-center rounded-2xl mb-6 shadow-sm border-2 border-accentLight">
-                            <h3 class="text-3xl font-heading font-bold text-accentPop mb-2">Aryan (21)</h3>
-                            <p class="font-bold text-gray-500 mb-6 uppercase tracking-wider text-sm">First-time parent, Gen-Z</p>
-                            <ul class="space-y-4 mb-8">
-                                <li class="flex items-start"><i class="fa-solid fa-check text-successGreen mt-1 mr-3"></i> <span>Found a stray kitten.</span></li>
-                                <li class="flex items-start"><i class="fa-solid fa-check text-successGreen mt-1 mr-3"></i> <span>Has no experience and no trusted local vet.</span></li>
-                                <li class="flex items-start"><i class="fa-solid fa-check text-successGreen mt-1 mr-3"></i> <span>Supertails provided him with accessible clinics and basic knowledge.</span></li>
-                            </ul>
-                            <div class="bg-bgWarm p-6 rounded-2xl border-l-4 border-accentBrown font-body italic text-lg text-gray-700">
-                                "For Aryan, it isn’t a store — it’s his first call when something feels off."
-                            </div>
-                        </div>
+  // ---------- Who is watching: no names needed on a shared profile ----------
+  function groupLabel(o) {
+    var g = shared() ? ADULTS[o.adults - 1]
+      : joinNames(['Anu'].concat(o.rahul ? ['Rahul'] : []).concat(o.meera ? ['Meera'] : []));
+    if (o.elders) g += ' + Elders'; if (o.kids) g += ' + Kids ' + KIDAGE[o.kidAge]; if (o.guest) g += ' + Guest';
+    return g;
+  }
+  function groupLabelUI(o) {
+    if (UI === 'en') return groupLabel(o);
+    var g = shared() ? L(ADULTS[o.adults - 1]) : joinNames(['Anu'].concat(o.rahul ? ['Rahul'] : []).concat(o.meera ? ['Meera'] : []));
+    if (o.elders) g += ' + ' + L('Elders'); if (o.kids) g += ' + ' + L('Kids') + ' ' + (o.kidAge === 'u7' ? L('Under 7') : KIDAGE[o.kidAge]); if (o.guest) g += ' + ' + L('Guest');
+    return g;
+  }
+  function adultsCount() { return shared() ? S.adults : 1 + (S.rahul ? 1 : 0) + (S.meera ? 1 : 0); }
+  function together() { return adultsCount() + (S.elders ? 1 : 0) + (S.kids ? 1 : 0) + (S.guest ? 1 : 0) > 1; }
+  function crowd() { if (!together()) return 'you'; return adultsCount() + (S.elders ? 1 : 0) + (S.kids ? 1 : 0) > 2 ? 'everyone' : 'both of you'; }
+  function groupKey() { var g = { adults: S.adults, rahul: S.rahul, meera: S.meera, elders: S.elders, kids: S.kids, kidAge: S.kidAge }; return (shared() ? 'family:' : 'profiles:') + groupLabel(g); }
+  function people(t) { var p = [{ n: 'Anu', v: t.anu }]; if (S.rahul) p.push({ n: 'Rahul', v: t.rahul }); if (S.meera) p.push({ n: 'Meera', v: t.meera }); return p; }
 
-                        <div id="content-couple" class="persona-content hidden">
-                            <img src="https://image.pollinations.ai/prompt/A%20smiling%20young%20Indian%20couple%20petting%20a%20golden%20retriever%20puppy%20in%20a%20park,%20sunny,%20cinematic,%20high%20quality?width=800&height=400&nologo=true" alt="Mridul and Vaishali with their golden retriever" class="w-full h-48 object-cover object-center rounded-2xl mb-6 shadow-sm border-2 border-accentLight">
-                            <h3 class="text-3xl font-heading font-bold text-accentPop mb-2">Mridul & Vaishali</h3>
-                            <p class="font-bold text-gray-500 mb-6 uppercase tracking-wider text-sm">DINK Couple, Millennials</p>
-                            <ul class="space-y-4 mb-8">
-                                <li class="flex items-start"><i class="fa-solid fa-check text-successGreen mt-1 mr-3"></i> <span>Busy, research-oriented.</span></li>
-                                <li class="flex items-start"><i class="fa-solid fa-check text-successGreen mt-1 mr-3"></i> <span>Willing to spend on premium quality.</span></li>
-                                <li class="flex items-start"><i class="fa-solid fa-check text-successGreen mt-1 mr-3"></i> <span>Used online consults for a care plan before the puppy even arrived.</span></li>
-                            </ul>
-                            <div class="bg-bgWarm p-6 rounded-2xl border-l-4 border-accentBrown font-body italic text-lg text-gray-700">
-                                "They share deep emotional investment combined with genuine uncertainty."
-                            </div>
-                        </div>
-                    </div>
+  // ---------- Fit checks ----------
+  var LIMIT = { 'Under 1 hr': 60, '1 to 2 hrs': 120, 'Any length': 1e9 };
+  function langOk(t) {
+    if (S.lang === 'Any language') return 'any';
+    if (t.audio.indexOf(S.lang) >= 0) return 'audio';
+    if (S.langMode === 'either' && t.subs.indexOf(S.lang) >= 0) return 'subs';
+    return '';
+  }
+  function checks(t) {
+    var c = [];
+    c.push(t.moods.indexOf(S.mood) >= 0 ? { ok: true, text: 'Matches “' + S.mood + '”' } : { ok: false, text: 'Not quite “' + S.mood + '”', short: 'Not quite your mood' });
+    if (!t.mins) c.push({ ok: true, text: 'Series: ' + t.ep + '-min episodes' });
+    else if (t.mins <= LIMIT[S.time]) c.push({ ok: true, text: S.time === 'Any length' ? 'Runs ' + t.meta[2] : 'Fits your time (' + t.meta[2] + ')' });
+    else c.push({ ok: false, text: t.meta[2] + ', over your time', short: 'A bit over your time' });
+    var lo = langOk(t);
+    if (lo === 'any') c.push({ ok: true, text: 'Audio: ' + t.audio.slice(0, 2).join(', ') });
+    else if (lo === 'audio') c.push({ ok: true, text: S.lang + ' audio' });
+    else if (lo === 'subs') c.push({ ok: true, text: S.lang + ' subtitles' });
+    else c.push({ ok: false, text: 'No ' + S.lang + (S.langMode === 'either' ? ' audio or subtitles' : ' audio'), short: 'No ' + S.lang + ' audio' });
+    if (S.elders) c.push(t.rank <= 2 ? { ok: true, text: 'Fine for elders: rated ' + t.meta[1] } : { ok: false, text: 'Rated ' + t.meta[1] + ', check with elders', short: 'Rated ' + t.meta[1] + ', check with elders' });
+    if (S.kids) c.push({ ok: true, text: 'Kid-safe for ' + KIDAGE[S.kidAge] + ': rated ' + t.meta[1] });
+    if (!S.kids && !S.elders) c.push({ ok: true, text: 'Household match ' + t.hh + '%' });
+    return c;
+  }
+  function misses(t) { return checks(t).filter(function (c) { return !c.ok; }).length; }
+  function firstMiss(t) { var f = checks(t).filter(function (x) { return !x.ok; }); return f.length ? f[0].short : ''; }
+  function score(t) { if (shared()) return t.hh; var p = people(t); return p.reduce(function (a, x) { return a + x.v; }, 0) / p.length; }
 
-                    <div class="flex flex-col justify-center">
-                        <h3 class="text-3xl font-heading font-extrabold text-textDark mb-6">What's Working Well <i class="fa-solid fa-trophy text-accentLight ml-2"></i></h3>
-                        <div class="space-y-6">
-                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-accentLight hover:border-accentPop transition-colors duration-300">
-                                <h4 class="font-bold text-xl mb-2 flex items-center"><i class="fa-solid fa-door-open w-8 text-accentPop"></i> Guest-First Flow</h4>
-                                <p class="text-gray-600 pl-8">Allows browsing and cart additions without a login wall. Removes the anxiety of commitment.</p>
-                            </div>
-                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-accentLight hover:border-accentPop transition-colors duration-300">
-                                <h4 class="font-bold text-xl mb-2 flex items-center"><i class="fa-solid fa-filter w-8 text-accentPop"></i> Smart Filtering</h4>
-                                <p class="text-gray-600 pl-8">Filters by breed, age, and weight. A Labrador puppy and a Persian cat don't eat the same thing.</p>
-                            </div>
-                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-accentLight hover:border-accentPop transition-colors duration-300">
-                                <h4 class="font-bold text-xl mb-2 flex items-center"><i class="fa-solid fa-box-open w-8 text-accentPop"></i> Henlo (In-House Brand)</h4>
-                                <p class="text-gray-600 pl-8">Private label formulated for Indian street breeds and specific digestive needs. High margin.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  // ---------- Catalogue coverage ----------
+  // Hard filters: kids' age band, a language the household must have, films this group already chose
+  function basePool() {
+    var watched = MEM[groupKey()] || [];
+    return ALL.filter(function (t) {
+      if (S.kids && t.rank > KIDMAX[S.kidAge]) return false;
+      if (S.langStrict && !langOk(t)) return false;
+      if (t.mins && watched.indexOf(t.key) >= 0) return false;
+      return true;
+    });
+  }
+  function moodCount(m) { return basePool().filter(function (t) { return t.moods.indexOf(m) >= 0; }).length; }
+  function fitCount() { return basePool().filter(function (t) { return !misses(t); }).length; }
+  function fixMood() {
+    if (moodCount(S.mood)) return;
+    var nm = MAIN_MOODS.concat(MORE_MOODS).filter(function (m) { return moodCount(m) > 0; })[0];
+    if (nm) { S.moodNote = 'No ' + (S.kids ? 'kid-safe ' : '') + '“' + S.mood + '” titles for this group, so we switched to “' + nm + '”.'; log('mood_unavailable', S.mood + ' → ' + nm); S.mood = nm; }
+  }
 
-        <section id="friction" class="min-h-screen p-10 lg:p-20 border-t-4 border-white">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-16">
-                    <div class="inline-flex items-center justify-center w-20 h-20 bg-alertRed/10 rounded-full mb-6">
-                        <i class="fa-solid fa-triangle-exclamation text-4xl text-alertRed"></i>
-                    </div>
-                    <h2 class="text-5xl font-heading font-extrabold text-textDark mb-4">The Friction: Trust & Support</h2>
-                    <p class="text-2xl font-bold text-alertRed">Where the experience breaks down</p>
-                </div>
+  // ---------- Ranking: round 1 is clean; later rounds = up to 4 safe bets + 1 stretch, max 1 promoted ----------
+  function rank() {
+    var pool = basePool().filter(function (t) { return !t.promo || misses(t) === 0; });
+    pool.sort(function (x, y) { return misses(x) - misses(y) || score(y) - score(x); });
+    var safe = pool.filter(function (t) { return !misses(t); }), rest = pool.filter(function (t) { return misses(t); });
+    var promos = safe.filter(function (t) { return t.promo; });
+    safe = safe.filter(function (t) { return !t.promo; });
+    var r1 = safe.splice(0, ROUND);
+    while (r1.length < ROUND && rest.length) r1.push(rest.shift());
+    var order = r1.map(function (t) { return t.key; }), stretch = {};
+    safe = safe.concat(promos).sort(function (x, y) { return score(y) - score(x); });
+    while (safe.length || rest.length) {
+      var r = safe.splice(0, ROUND - 1);
+      if (r.length === ROUND - 1 && rest.length) { var s = rest.shift(); stretch[s.key] = true; r.push(s); }
+      else if (r.length === ROUND - 1 && safe.length) r.push(safe.shift());
+      while (r.length < ROUND && rest.length) r.push(rest.shift());
+      var pr = r.filter(function (t) { return t.promo; });
+      if (pr.length > 1) { r = r.filter(function (t) { return !t.promo; }).concat(pr[0]); safe = safe.concat(pr.slice(1)); }
+      order = order.concat(r.map(function (t) { return t.key; }));
+    }
+    return { order: order, stretch: stretch };
+  }
+  function list() { return S.order.slice(S.round * ROUND, S.round * ROUND + ROUND).map(function (k) { return BYKEY[k]; }); }
+  function moreRounds() { return (S.round + 1) * ROUND < S.order.length; }
+  function learnFromSkip() {
+    var from = S.round * ROUND + S.idx + 1, to = Math.min(S.order.length, S.round * ROUND + ROUND);
+    var tail = S.order.slice(from, to);
+    var next = tail.filter(function (k) { return BYKEY[k].mins; }).concat(tail.filter(function (k) { return !BYKEY[k].mins; }));
+    if (next.join() === tail.join()) return false;
+    for (var i = 0; i < next.length; i++) S.order[from + i] = next[i];
+    return true;
+  }
+  function memoryLine(t) {
+    if (S.guest) return '';   // never show past picks in front of a guest
+    var prev = (MEM[groupKey()] || []).filter(function (k) { return k !== t.key; });
+    if (!prev.length) return '';
+    var p = BYKEY[prev[prev.length - 1]];
+    return p.moods.some(function (m) { return t.moods.indexOf(m) >= 0; }) ? 'Last time this group chose ' + p.title + ', and this has a similar feel.' : '';
+  }
+  function qualifyMin(t) { return Math.min(10, Math.round((t.mins || t.ep) / 2)); }
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <!-- Friction 1: Delivery -->
-                    <div class="glass-card rounded-[30px] p-8 border-t-4 border-alertRed relative overflow-hidden flex flex-col">
-                        <h3 class="text-2xl font-bold mb-4 flex items-center gap-3"><i class="fa-solid fa-truck-fast text-alertRed"></i> Delivery Anxiety</h3>
-                        <div class="bg-white p-4 rounded-xl border border-gray-200 mb-4 shadow-sm flex-1">
-                            <p class="text-gray-500 uppercase text-xs font-bold">Promised</p>
-                            <p class="text-xl font-heading font-bold text-successGreen">60 minutes.</p>
-                        </div>
-                        <div class="bg-alertRed text-white p-4 rounded-xl shadow-lg mb-4 flex-1">
-                            <p class="text-white/70 uppercase text-xs font-bold">Actual</p>
-                            <p class="text-xl font-heading font-bold">Days later.</p>
-                        </div>
-                        <p class="text-sm text-gray-700">The ultimate trust killer for pet parents who run out of food, forcing them to open Blinkit or Zepto instead.</p>
-                    </div>
+  // ---------- Actions ----------
+  function cardShown() {
+    var t = list()[S.idx]; if (!t) return;
+    S.seen++;
+    log('card_shown', '#' + (S.round * ROUND + S.idx + 1) + ' ' + t.title + (S.stretch[t.key] ? ' · stretch' : '') + (t.promo ? ' · promoted' : ''));
+  }
+  function nextCard() { if (S.idx + 1 < list().length) { S.idx++; cardShown(); return true; } return false; }
+  function startRound() { S.screen = 'pick'; S.idx = 0; S.note = ''; cardShown(); }
+  function endOfRound() { S.screen = S.shortlist.length ? 'shortlist' : 'nomatch'; S.note = ''; log(S.shortlist.length ? 'shortlist_opened' : 'fallback_shown', 'end of round ' + (S.round + 1)); }
+  function decided(key, by) {
+    S.screen = 'match'; S.matchKey = key; S.matchBy = by; S.decidedMs = Date.now() - S.startedAt; S.outcome = 'Decided'; S.note = '';
+    S.saved = !S.guest;
+    SETTINGS.forEach(function (k) { LAST[k] = S[k]; });
+    if (S.saved) { var g = groupKey(); (MEM[g] = MEM[g] || []).push(key); }
+    var lbl = groupLabel(S);
+    S.offerSave = shared() && together() && !S.guest && !SAVED.some(function (x) { return x.label === lbl; });
+    log('decision_made', by + ' · ' + BYKEY[key].title + ' · ' + fmt(S.decidedMs) + ' · ' + S.seen + ' seen');
+  }
+  function continuePicking() {
+    S.screen = 'pick';
+    if (!nextCard()) { if (moreRounds()) { S.round++; log('new_round', 'round ' + (S.round + 1)); startRound(); } else endOfRound(); }
+  }
+  function startPicking(how) {
+    fixMood();
+    var R = rank();
+    S.order = R.order; S.stretch = R.stretch; S.round = 0; S.seen = 0; S.picks = 0; S.shortlist = [];
+    S.startedAt = Date.now(); S.firstCardMs = Date.now() - (S.openedAt || Date.now()); S.decidedMs = null; S.outcome = '';
+    log('setup_completed', groupLabel(S) + ' · ' + S.mood + ' · ' + S.time + (S.timeGuessed ? ' (guessed)' : '') + ' · ' + S.lang + (how ? ' · ' + how : ''));
+    if (!S.order.length) { S.screen = 'nomatch'; log('fallback_shown', 'no titles fit'); return; }
+    startRound();
+  }
+  function resetAll() { LAST = defaults(); MEM = {}; SAVED = []; NUDGE = { shownToday: false, dismissals: 0 }; S = fresh(); LOG = []; T0 = Date.now(); }
+  function act(a, arg) {
+    if (a === 'scenario') { PROFILE = arg; resetAll(); log('home_viewed', arg === 'shared' ? 'one shared family profile' : 'separate profiles'); }
+    else if (a === 'variant') { VARIANT = arg; resetAll(); log('home_viewed', arg + ' group'); }
+    else if (a === 'conn') { LITE = arg === 'slow'; log('connection', LITE ? 'slow: still images' : 'fast: muted previews'); }
+    else if (a === 'ui') { UI = arg; log('screen_language', arg); }
+    else if (a === 'reset') { resetAll(); log('home_viewed', 'demo reset'); }
+    else if (a === 'restart') { S = fresh(); log('home_viewed', 'start over'); }
+    else if (a === 'dismiss') { S.nudge = false; NUDGE.dismissals++; log('entry_nudge_dismissed', NUDGE.dismissals + ' of 2'); }
+    else if (a === 'open') {
+      apply(LAST); S.time = guessTime(); S.timeGuessed = true; S.moreMoods = MORE_MOODS.indexOf(S.mood) >= 0; S.langOpen = false; S.moodNote = '';
+      S.screen = 'who'; S.nudge = false; S.openedAt = Date.now();
+      log('pick_together_opened', arg === 'nudge' ? 'from the suggestion' : 'from the top bar');
+    }
+    else if (a === 'adults') { S.adults = ADULTS.indexOf(arg) + 1; }
+    else if (a === 'toggle') { S[arg] = !S[arg]; S.moodNote = ''; }
+    else if (a === 'kidage') { S.kidAge = KIDARG[arg]; S.moodNote = ''; }
+    else if (a === 'mood') { S.mood = arg; S.moodNote = ''; }
+    else if (a === 'moremoods') { S.moreMoods = !S.moreMoods; }
+    else if (a === 'time') { S.time = arg; S.timeGuessed = false; }
+    else if (a === 'langopen') { S.langOpen = !S.langOpen; }
+    else if (a === 'lang') { S.lang = arg; S.moodNote = ''; }
+    else if (a === 'langmode') { S.langMode = arg === 'Audio only' ? 'audio' : 'either'; }
+    else if (a === 'strict') { S.langStrict = !S.langStrict; S.moodNote = ''; }
+    else if (a === 'start') startPicking('');
+    else if (a === 'again') { apply(LAST); S.guest = false; startPicking('same as last time'); }
+    else if (a === 'group') { var sg = SAVED[+arg]; apply(sg.settings); S.guest = false; startPicking('saved group: ' + sg.label); }
+    else if (a === 'swipe') {
+      if (S.screen !== 'pick') return;
+      var t = list()[S.idx]; S.picks++;
+      log('card_swiped', arg + ' · ' + t.title);
+      if (arg === 'watch') decided(t.key, 'watch');
+      else {
+        S.note = '';
+        if (arg === 'maybe' && S.shortlist.indexOf(t.key) < 0) { S.shortlist.push(t.key); S.note = t.title + ' added to your shortlist.'; }
+        if (arg === 'skip' && !t.mins && learnFromSkip()) { S.note = 'Skipped a series, so movies come first for the rest of this round.'; log('learned_from_skip', 'series moved behind movies'); }
+        if (!nextCard()) endOfRound();
+      }
+    }
+    else if (a === 'tagfb') { var ft = list()[S.idx]; S.flagged[ft.key] = true; S.note = 'Thanks. We’ll recheck the “' + S.mood + '” tag on ' + ft.title + '.'; log('mood_tag_flagged', ft.title + ' · ' + S.mood); }
+    else if (a === 'decide') { S.screen = 'shortlist'; S.note = ''; log('shortlist_opened', 'mid-round'); }
+    else if (a === 'back') { S.screen = 'pick'; S.note = ''; }
+    else if (a === 'more') { S.round++; log('new_round', 'round ' + (S.round + 1) + ': 5 different picks'); startRound(); }
+    else if (a === 'retune') { S.screen = 'who'; S.openedAt = Date.now(); log('mood_changed', 'back to setup'); }
+    else if (a === 'pickshort') decided(arg, 'shortlist');
+    else if (a === 'closest') decided(arg, 'closest');
+    else if (a === 'letanu' || a === 'letone') {
+      var top = list().slice().sort(function (x, y) { return a === 'letanu' ? y.anu - x.anu : score(y) - score(x); })[0];
+      decided(top.key, a === 'letanu' ? 'anu' : 'one');
+    }
+    else if (a === 'keep') { S.startedAt = Date.now(); S.decidedMs = null; S.outcome = ''; continuePicking(); }
+    else if (a === 'nosave') { var g = groupKey(); MEM[g] = (MEM[g] || []).filter(function (k) { return k !== S.matchKey; }); S.saved = false; S.offerSave = false; log('pick_not_saved', BYKEY[S.matchKey].title); }
+    else if (a === 'savegroup') { var lbl = groupLabel(S), st = {}; SETTINGS.forEach(function (k) { st[k] = S[k]; }); SAVED.push({ label: lbl, settings: st }); S.offerSave = false; log('group_saved', lbl); }
+    else if (a === 'nogroup') { S.offerSave = false; log('group_not_saved'); }
+    else if (a === 'play') { S.screen = 'playing'; S.qualified = false; S.heard = ''; S.outcome = 'Playing'; log('play_started', BYKEY[S.matchKey].title); }
+    else if (a === 'tenmin') { var qt = BYKEY[S.matchKey]; S.qualified = true; S.outcome = 'Qualified play'; log('qualified_play', qualifyMin(qt) + '+ min · ' + qt.title); }
+    else if (a === 'heard') { S.heard = arg; log(together() ? 'everyone_heard' : 'pick_rated', arg); }
+    else if (a === 'quit') {
+      var q = BYKEY[S.matchKey], g2 = groupKey();
+      MEM[g2] = (MEM[g2] || []).filter(function (k) { return k !== q.key; });
+      S.shortlist = S.shortlist.filter(function (k) { return k !== q.key; });
+      S.outcome = 'Early quit'; S.startedAt = Date.now(); S.decidedMs = null;
+      log('early_quit', 'before ' + qualifyMin(q) + ' min · ' + q.title);
+      if (S.shortlist.length) S.screen = 'shortlist'; else continuePicking();
+      S.note = 'Back to your picks. We won’t suggest ' + q.title + ' again tonight.';
+    }
+    render();
+  }
 
-                    <!-- Friction 2: Customer Service -->
-                    <div class="glass-card rounded-[30px] p-8 border-t-4 border-alertRed relative overflow-hidden flex flex-col">
-                        <h3 class="text-2xl font-bold mb-4 flex items-center gap-3"><i class="fa-solid fa-headset text-alertRed"></i> Poor Support</h3>
-                        <p class="text-gray-700 mb-6 flex-1">Customer service is not good and users are highly dissatisfied with the way issues are resolved. Reaching out for delayed orders or wrong items feels like shouting into a void.</p>
-                        <div class="bg-bgWarm p-4 rounded-xl text-center shadow-inner font-bold text-textDark text-sm">
-                            <i class="fa-solid fa-comment-slash mr-2"></i> Unresolved issues destroy brand loyalty.
-                        </div>
-                    </div>
+  // ---------- TV rendering ----------
+  var PEOPLE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.2c3 .2 5 2.3 5 5.3"/></svg>';
+  var CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
+  var MARK = '<div class="mark">Unofficial concept</div>';
 
-                    <!-- Friction 3: Vet Quality -->
-                    <div class="glass-card rounded-[30px] p-8 border-t-4 border-alertRed relative overflow-hidden flex flex-col">
-                        <h3 class="text-2xl font-bold mb-4 flex items-center gap-3"><i class="fa-solid fa-user-doctor text-alertRed"></i> Vet Trust Deficit</h3>
-                        <p class="text-gray-700 mb-4 flex-1">Users have found that many of the tele-consult Vets were not up to standard. <a href="https://www.reddit.com/r/IndianPets/comments/1taa0t4/psa_for_bangalore_pet_owners_supertails/" target="_blank" class="text-accentPop underline font-bold hover:text-alertRed transition-colors">Recent community PSAs</a> on Reddit highlight grave concerns regarding incorrect medical advice, hurting the core telehealth offering.</p>
-                        <div class="bg-bgWarm p-4 rounded-xl text-center shadow-inner font-bold text-textDark text-sm">
-                            <i class="fa-solid fa-heart-crack mr-2"></i> Medical trust is hard to win back.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  function tvHome() {
+    var tiles = ROW.map(function (k) { return '<div class="tile">' + art(k) + '<span class="tt">' + esc(ROWNAMES[k]) + '</span></div>'; }).join('');
+    var test = VARIANT === 'test';
+    return '<div class="v fadein"><div class="art">' + art('kettle') + '</div><div class="shadeL"></div>' +
+      '<div class="nav"><div class="links"><span>Home</span><span>TV Shows</span><span>Movies</span><span>New &amp; Popular</span><span>My List</span></div>' +
+      (test ? '<button class="pt-btn' + (S.nudge ? ' hot' : '') + '" data-act="open" data-arg="nav">' + PEOPLE + esc(L('Pick together')) + '</button>' : '<span class="ctl">Control group: no Pick Together</span>') + '</div>' +
+      (S.nudge ? '<div class="tip nudge" role="dialog" aria-label="Pick together suggestion">' + esc(L('Still deciding what to watch?')) + '<small>Swipe through 5 picks, on your own or together.</small>' +
+        '<div class="tb"><button class="tbp" data-act="open" data-arg="nudge">' + esc(L('Pick together')) + '</button><button class="tbn" data-act="dismiss">' + esc(L('Not now')) + '</button></div></div>' : '') +
+      '<div class="hero"><div class="tag"><i></i>SERIES</div><div class="bigtitle">Kettle Street</div>' +
+      '<div class="meta"><span>2026</span><span class="pill">U/A 13+</span><span>2 Seasons</span><span>Comedy drama</span></div>' +
+      '<p class="desc">Four neighbours, one shared kitchen and a secret recipe worth fighting over.</p>' +
+      '<div class="btnrow"><button class="bw">' + PLAY + 'Play</button><button class="bg">More info</button></div></div>' +
+      '<div class="row"><h4>Trending now</h4><div class="tiles">' + tiles + '</div></div>' + MARK + '</div>';
+  }
+  function chip(label, on, act, arg, extra) { return '<button class="chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-arg="' + esc(arg === undefined ? label : arg) + '" aria-pressed="' + !!on + '"' + (extra || '') + '>' + esc(L(label)) + '</button>'; }
+  function chips(arr, cur, act) { return arr.map(function (m) { return chip(m, m === cur, act); }).join(''); }
+  function row(label, inner) { return '<span class="olbl">' + esc(L(label)) + '</span><div class="chips">' + inner + '</div>'; }
+  function tvWho() {
+    fixMood();
+    var who = shared() ? chips(ADULTS, ADULTS[S.adults - 1], 'adults')
+      : '<button class="chip on" aria-disabled="true">Anu (you)</button>' + chip('Rahul', S.rahul, 'toggle', 'rahul') + chip('Meera', S.meera, 'toggle', 'meera');
+    who += chip('+ Elders', S.elders, 'toggle', 'elders') + chip('+ Kids', S.kids, 'toggle', 'kids') + chip('+ Guest', S.guest, 'toggle', 'guest');
+    var shown = S.moreMoods ? MAIN_MOODS.concat(MORE_MOODS) : MAIN_MOODS.concat(MORE_MOODS.indexOf(S.mood) >= 0 ? [S.mood] : []);
+    var moods = shown.map(function (m) {
+      var n = moodCount(m);
+      return n ? chip(m, m === S.mood, 'mood') : '<button class="chip dis" disabled title="No titles fit this group">' + esc(L(m)) + ' · 0</button>';
+    }).join('') + '<button class="chip ghost" data-act="moremoods">' + esc(S.moreMoods ? L('Fewer moods') : L('More moods') + ' +' + MORE_MOODS.length) + '</button>';
+    var time = chips(TIMES, S.time, 'time') + (S.timeGuessed ? '<span class="guess">' + esc(L('Guessed from the time')) + ': ' + clock() + '</span>' : '');
+    var langDesc = S.lang === 'Any language' ? L('Any language') : L(S.lang) + ' · ' + (S.langMode === 'either' ? L('Audio or subtitles') : L('Audio only')) + (S.langStrict ? ' · ' + L('Must have it') : '');
+    var lang = S.langOpen
+      ? chips(LANGS, S.lang, 'lang')
+      : '<span class="cur">' + esc(langDesc) + ' <small>' + esc(L('saved for your household')) + '</small></span><button class="chip ghost" data-act="langopen">' + esc(L('Change')) + '</button>';
+    var langMore = S.langOpen ? row('', chip('Audio or subtitles', S.langMode === 'either', 'langmode') + chip('Audio only', S.langMode === 'audio', 'langmode') +
+      chip('Must have it', S.langStrict, 'strict', 'x') + '<button class="chip ghost" data-act="langopen">' + esc(L('Done')) + '</button>') : '';
+    var quick = '<button class="again" data-act="again">↺ ' + esc(L('Same as last time')) + ': ' + esc(groupLabelUI(LAST) + ' · ' + L(LAST.mood)) + '</button>' +
+      SAVED.map(function (g, i) { return '<button class="again star" data-act="group" data-arg="' + i + '">★ ' + esc(g.label) + '</button>'; }).join('');
+    var fc = fitCount();
+    return '<div class="v fadein"><div class="blur">' + art('kettle') + '</div><div class="center tight">' +
+      '<div class="ptk">' + esc(L('PICK TOGETHER')) + '</div><h2 class="h2" style="font-size:42px">' + esc(L("Who's watching tonight?")) + '</h2>' +
+      '<div class="quick">' + quick + '</div>' +
+      '<div class="opts">' + row('Who', who) + (S.kids ? row('Kids’ age', chips(['Under 7', '7–12', '13+'], KIDAGE[S.kidAge], 'kidage')) : '') +
+      row('Mood', moods) + row('Time', time) + row('Language', lang) + langMore + '</div>' +
+      '<div class="profnote">' + (shared() ? esc(L('No names needed. Kids, elders, mood, time and language shape tonight’s picks; who watches together is learned over time.')) : 'Everyone has their own profile, so each adult gets a taste match.') +
+      (S.guest ? ' A guest is here, so nothing from tonight is saved.' : '') + '</div>' +
+      (S.moodNote ? '<div class="notice">' + esc(S.moodNote) + '</div>' : '') +
+      (fc < 3 ? '<div class="notice warn">' + (fc ? 'Only ' + fc + (fc === 1 ? ' title fits' : ' titles fit') + ' everything tonight, so we’ll add close matches.' : 'Nothing fits everything tonight, so we’ll show the closest matches.') + '</div>' : '') +
+      '<button class="cta" data-act="start">' + esc(L('Start picking')) + ' · ' + esc(groupLabelUI(S)) + '</button></div>' + MARK + '</div>';
+  }
+  function fitChip(t) {
+    if (!together()) { var m0 = firstMiss(t); return m0 ? '<span class="vchip wait"><span class="dot"></span>' + esc(m0) + '</span>' : '<span class="vchip done"><span class="dot"></span>Ticks every box for tonight</span>'; }
+    if (shared()) {
+      var miss = firstMiss(t);
+      return miss ? '<span class="vchip wait"><span class="dot"></span>' + esc(miss) + ', worth a quick chat</span>' : '<span class="vchip done"><span class="dot"></span>Ticks every box for tonight</span>';
+    }
+    var p = people(t), miss2 = firstMiss(t);
+    if (miss2) return '<span class="vchip wait"><span class="dot"></span>' + esc(miss2) + ', worth a quick chat</span>';
+    if (p.length < 2) return '<span class="vchip done"><span class="dot"></span>Ticks every box for tonight</span>';
+    var vs = p.map(function (x) { return x.v; }), hi = Math.max.apply(null, vs), lo = Math.min.apply(null, vs);
+    if (lo >= 85) return '<span class="vchip done"><span class="dot"></span>Good for ' + crowd() + '</span>';
+    if (hi - lo >= 15) return '<span class="vchip wait"><span class="dot"></span>A better fit for ' + p.filter(function (x) { return x.v === hi; })[0].n + ', worth a quick chat</span>';
+    return '<span class="vchip"><span class="dot"></span>A decent fit for ' + crowd() + '</span>';
+  }
+  function fitBlock(t) {
+    var ck = checks(t);
+    if (shared()) return '<div class="checks">' + ck.map(function (c) { return '<div class="ck' + (c.ok ? '' : ' no') + '"><i>' + (c.ok ? '✓' : '!') + '</i>' + esc(c.text) + '</div>'; }).join('') + '</div>';
+    var col = { Anu: 'var(--amber)', Rahul: 'var(--teal)', Meera: '#F28B82' };
+    return '<div class="bars">' + people(t).map(function (x) { return '<div class="bar"><span class="n">' + x.n + '</span><span class="tr"><span class="fl" style="display:block;width:' + x.v + '%;background:' + col[x.n] + '"></span></span><span class="p">' + x.v + '% match</span></div>'; }).join('') + '</div>' +
+      '<div class="checks">' + ck.filter(function (c) { return c.text.indexOf('Household') < 0; }).slice(0, 4).map(function (c) { return '<div class="ck' + (c.ok ? '' : ' no') + '"><i>' + (c.ok ? '✓' : '!') + '</i>' + esc(c.text) + '</div>'; }).join('') + '</div>';
+  }
+  function scoreLine(t) {
+    if (shared()) { var miss = firstMiss(t); return 'Household match ' + t.hh + '%<br><span style="color:#a9a9a9">' + esc(miss || 'Ticks every box') + '</span>'; }
+    return people(t).map(function (x) { return x.n + ' ' + x.v + '%'; }).join(' · ') + ' match';
+  }
+  function tvPick() {
+    var Lst = list(), t = Lst[S.idx], k = 'p' + S.round + '-' + S.idx + t.key + S.picks, anim = S.animKey !== k;
+    S.animKey = k;
+    var dots = Lst.map(function (_, i) { return '<i class="' + (i <= S.idx ? 'on' : '') + '"></i>'; }).join('');
+    var sl = S.shortlist.length, tags = '', extra = '';
+    if (S.stretch[t.key]) { tags += '<span class="tagp alt">Something different</span>'; extra += '<em>A stretch pick: outside tonight’s brief, but ' + (shared() ? 'your household rates' : 'you rate') + ' this kind of title highly.</em>'; }
+    if (t.promo) { tags += '<span class="tagp">Promoted</span>'; extra += '<em>Promoted by the service. It’s here only because it passes every check for tonight.</em>'; }
+    var mem = memoryLine(t); if (mem) extra += '<em>' + esc(mem) + '</em>';
+    var why = shared() || people(t).length > 2 || S.elders || S.kids ? t.hwhy : t.why;
+    return '<div class="v"><div class="blur">' + art(t.key) + '</div><div class="pick">' +
+      '<div class="poster ' + (anim ? 'enter' : '') + '"><div class="kb">' + art(t.key) + '</div><span class="pv">' + (LITE ? 'Still image · slow connection' : '▶ Preview · muted') + '</span><span class="pvbar"></span><div class="pt">' + esc(t.title) + '</div></div>' +
+      '<div class="info"><div class="topline"><span class="tl"><span class="ptk">' + esc(L('PICK TOGETHER')) + ' · ' + (S.idx + 1) + ' / ' + Lst.length + (S.round ? ' · R' + (S.round + 1) : '') + '</span>' + tags + '</span><span class="timer">' + esc(L('Deciding for')) + ' <span id="tmr">' + fmt(Date.now() - S.startedAt) + '</span></span></div>' +
+      '<div class="dots">' + dots + '</div><h2 class="infot">' + esc(t.title) + '</h2>' +
+      '<div class="meta">' + t.meta.map(function (m, i) { return i === 1 ? '<span class="pill">' + m + '</span>' : '<span>' + m + '</span>'; }).join('') + '</div>' +
+      '<div class="whybox"><span>' + esc(L('WHY THIS PICK')) + '</span>' + esc(why) + extra + '</div>' + fitBlock(t) +
+      '<div class="votes">' + fitChip(t) + '<span class="vchip"><span class="dot" style="background:#fff"></span>' + esc(L('Shortlist')) + ': ' + sl + '</span>' +
+      (sl ? '<button class="vchip" style="border:1px solid rgba(255,255,255,.35);cursor:pointer" data-act="decide">' + esc(L('Decide from shortlist')) + '</button>' : '') +
+      (S.flagged[t.key] ? '<span class="flag">Mood tag flagged</span>' : '<button class="lnk sm" data-act="tagfb">Mood tag looks wrong?</button>') + '</div>' +
+      '<div class="note" role="status">' + esc(S.note) + '</div>' +
+      '<div class="acts"><button class="skip" data-act="swipe" data-arg="skip">◀ ' + esc(L('Skip')) + '</button>' +
+      '<button class="skip" data-act="swipe" data-arg="maybe">' + esc(L('Maybe')) + ' ▶</button>' +
+      '<button class="yes" style="background:var(--red);color:#fff" data-act="swipe" data-arg="watch">● ' + esc(L('Watch this')) + '</button></div>' +
+      '<span class="remote">' + (together() ? 'Talk it over, then swipe together: ' : 'Swipe to decide: ') + '◀ skip · ▶ maybe · OK to watch · or say “skip”, “maybe”, “play”</span>' +
+      '</div></div>' + MARK + '</div>';
+  }
+  function cardsFor(keys, actName, label) {
+    return keys.map(function (k) { var t = BYKEY[k]; return '<div class="c3"><div class="im">' + art(t.key) + '<span class="tt">' + esc(t.title) + '</span></div><div class="bd">' + scoreLine(t) + '<button data-act="' + actName + '" data-arg="' + t.key + '">' + esc(L(label)) + '</button></div></div>'; }).join('');
+  }
+  function tvShortlist() {
+    var keys = S.shortlist.slice(-5), inRound = S.idx + 1 < list().length;
+    var sub = S.note || ('You marked ' + S.shortlist.length + (S.shortlist.length === 1 ? ' title' : ' titles') + ' as maybe. Pick one together.');
+    return '<div class="v fadein"><div class="blur">' + art('kettle') + '</div><div class="center">' +
+      '<div class="ptk">' + esc(L('PICK TOGETHER')) + '</div><h2 class="h2">' + esc(L('Your shortlist')) + '</h2><div class="msub">' + esc(sub) + '</div>' +
+      '<div class="cards3' + (keys.length > 3 ? ' many' : '') + '">' + cardsFor(keys, 'pickshort', 'Watch this') + '</div><div class="btnrow">' +
+      (inRound ? '<button class="bg" data-act="back">' + esc(L('Keep swiping')) + '</button>' : moreRounds() ? '<button class="bg" data-act="more">' + esc(L('Show 5 different')) + '</button>' : '') +
+      '<button class="bg" data-act="restart">' + esc(L('Start over')) + '</button></div></div>' + MARK + '</div>';
+  }
+  function burst() {
+    if (LITE) return '';
+    var o = '', cols = ['#E50914', '#ffffff', '#F5B841', '#46D3B5'];
+    for (var i = 0; i < 46; i++) { var ang = Math.random() * Math.PI * 2, d = 220 + Math.random() * 360; o += '<i style="background:' + cols[i % 4] + ';--x:' + Math.round(Math.cos(ang) * d) + 'px;--y:' + Math.round(Math.sin(ang) * d) + 'px;--r:' + Math.round(Math.random() * 720 - 360) + 'deg;animation-delay:' + (Math.random() * .15).toFixed(2) + 's"></i>'; }
+    return '<div class="burst">' + o + '</div>';
+  }
+  function tvMatch() {
+    var t = BYKEY[S.matchKey];
+    var line = { anu: 'Anu made the final call from your closest picks.', one: 'We picked the closest match for ' + crowd() + '.', closest: 'Chosen from your closest picks.', shortlist: together() ? 'Chosen together from your shortlist.' : 'Chosen from your shortlist.' }[S.matchBy] ||
+      (!together() ? 'Picked. Enjoy your evening.' : crowd() === 'everyone' ? 'Everyone agreed on this one.' : 'You both agreed on this one.');
+    var learn = S.guest ? 'A guest is here, so nothing from tonight is saved.' : !S.saved ? 'Not saved. This pick won’t change future suggestions.' : !together() ? 'Saved to your solo picks, so next time starts with better picks.' : 'Saved to this group’s picks (' + groupLabel(S) + '), so next time starts with better picks.';
+      'Saved to this group’s picks (' + groupLabel(S) + '), so next time starts with better picks.';
+    var offer = S.offerSave && S.saved ? '<div class="savebox">Save “' + esc(groupLabel(S)) + '” for one-tap setup next time? No names needed.<span><button class="bw sm" data-act="savegroup">Save group</button><button class="bg sm" data-act="nogroup">No thanks</button></span></div>' : '';
+    return '<div class="v fadein"><div class="art">' + art(t.key) + '</div><div class="matchbg"></div>' + burst() + '<div class="center">' +
+      '<div class="mtag">' + esc(L("IT'S A MATCH")) + '</div><h2 class="mtitle">' + esc(t.title) + '</h2><div class="msub">' + line + '</div>' +
+      '<div class="mstat"><div><b>' + fmt(S.decidedMs) + '</b>time to decide</div><div><b>' + Math.max(S.seen, 1) + '</b>' + (S.seen === 1 ? 'title seen' : 'titles seen') + '</div></div>' +
+      '<div class="learn">' + esc(learn) + (S.saved && !S.guest ? ' <button class="lnk" data-act="nosave">Don’t save this pick</button>' : '') + '</div>' + offer +
+      '<div class="btnrow"><button class="bw" data-act="play">' + PLAY + esc(L('Play now')) + '</button><button class="bg" data-act="keep">' + esc(L('Keep picking')) + '</button><button class="bg" data-act="restart">' + esc(L('Start over')) + '</button></div>' +
+      '</div>' + MARK + '</div>';
+  }
+  function tvPlaying() {
+    var t = BYKEY[S.matchKey], q = qualifyMin(t);
+    var heard = S.heard ? '<small class="thanks">Thanks, noted.</small>' :
+      '<div class="ask">' + (together() ? 'Quick one: did everyone get a say tonight?' : 'Quick one: was this a good pick for tonight?') + '<span><button class="bw sm" data-act="heard" data-arg="yes">Yes</button><button class="bg sm" data-act="heard" data-arg="not really">Not really</button></span></div>';
+    return '<div class="v fadein"><div class="art">' + art(t.key) + '</div><div class="playshade"></div>' +
+      '<div class="ptop"><span class="ptk">NOW PLAYING</span><div class="ptitle">' + esc(t.title) + '</div><div class="pmeta">' + esc(t.meta.join(' · ')) + (t.ep ? ' · Episode 1 (' + t.ep + ' min)' : '') + '</div></div>' +
+      '<div class="pbar"><span class="pfill' + (S.qualified ? ' q' : '') + '"></span><span class="ptime">' + (S.qualified ? q + ':12' : '0:04') + ' / ' + (t.mins ? t.meta[2] : t.ep + ' min') + '</span></div>' +
+      (S.qualified
+        ? '<div class="pcard ok">' + CHECK + '<div><b>' + q + ' minutes in: a successful pick</b><small>Success = 10 minutes, or half of a short episode, whichever comes first.</small>' + heard + '<button class="lnk sm" style="margin:10px 0 0" data-act="restart">Back to home (demo)</button></div></div>'
+        : '<div class="pcard"><div><b>Not what you expected?</b><small>For the first ' + q + ' minutes you can go back to your picks. After that, this counts as a successful pick.</small></div>' +
+          '<div class="pbtns"><button class="bw sm" data-act="quit">Back to our picks</button><button class="bg sm" data-act="tenmin">Skip ahead ' + q + ' min (demo)</button></div></div>') +
+      MARK + '</div>';
+  }
+  function tvNoMatch() {
+    var top = list().slice().sort(function (a, b) { return score(b) - score(a); }).slice(0, 3).map(function (t) { return t.key; });
+    var more = moreRounds();
+    return '<div class="v fadein"><div class="blur">' + art('kettle') + '</div><div class="center">' +
+      '<div class="ptk">' + esc(L('PICK TOGETHER')) + '</div><h2 class="h2">' + esc(L('Nothing clicked this time')) + '</h2><div class="msub">' + (top.length ? 'You skipped every title in this round. ' + (more ? 'Try 5 different picks, or choose' : 'Choose') + ' from the closest for ' + crowd() + '.' : 'No titles fit this group tonight. Change the mood or language.') + '</div>' +
+      (top.length ? '<div class="cards3">' + cardsFor(top, 'closest', 'Watch this') + '</div>' : '') + '<div class="btnrow">' +
+      (more ? '<button class="bw" data-act="more">' + esc(L('Show 5 different')) + '</button>' : '') +
+      '<button class="' + (more ? 'bg' : 'bw') + '" data-act="retune">' + esc(L('Change the mood')) + '</button>' +
+      (top.length ? (shared() ? '<button class="bg" data-act="letone">' + esc(L('Pick the closest for us')) + '</button>' : '<button class="bg" data-act="letanu">Let Anu decide</button>') : '') +
+      '<button class="bg" data-act="restart">' + esc(L('Start over')) + '</button></div></div>' + MARK + '</div>';
+  }
 
-        <section id="solution" class="min-h-screen p-10 lg:p-20 border-t-4 border-white bg-textDark text-white relative">
-            <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#FFFFFF 2px, transparent 2px); background-size: 30px 30px;"></div>
-            
-            <div class="max-w-6xl mx-auto relative z-10">
-                <div class="mb-16 text-center">
-                    <h2 class="text-4xl md:text-5xl font-heading font-extrabold text-white inline-block border-b-4 border-accentPop pb-2 mb-4">Proposed Fixes</h2>
-                    <p class="text-xl text-accentLight mt-4 max-w-2xl mx-auto">Tackling the Trust Deficit: Support, Delivery, and Vet Quality</p>
-                </div>
+  // ---------- Guide, hints, analytics preview ----------
+  var STEPS = [
+    ['Start', 'A suggestion appears when you seem stuck (at most once a day), or tap Pick together.'],
+    ['Who & mood', 'Just you, or tap who’s on the sofa (no names). Mood, time and language are pre-filled.'],
+    ['Swipe', 'Skip, maybe or watch. With others, talk it over first.'],
+    ['Decide', 'Watch now or choose from your shortlist; back out in the first minutes if it disappoints.'],
+    ['Fallback', 'Nothing clicked: 5 different picks, change the mood, or the closest match.']
+  ];
+  function hint() {
+    if (S.screen === 'home') {
+      if (VARIANT === 'control') return 'Control group: the same home screen without Pick Together. We still log when the suggestion would have appeared, so both groups compare like for like.';
+      if (NUDGE.shownToday && !S.nudge) return 'The suggestion shows at most once a day and stops after two “Not now”s. Use Reset demo to see it again, or tap Pick together.';
+      return 'Browse for a moment: the suggestion appears when you seem stuck (here after 3 seconds; in the real app, in the evening or after 2 minutes with nothing played).';
+    }
+    return {
+      who: '“Just me” for solo, or tap who’s on the sofa. Try Kids + “Under 7” to see unavailable moods greyed out, or Change to set language and subtitles once.',
+      pick: 'Swipe to decide (with others, talk it over first): ◀ Skip, ▶ Maybe or Watch this. Round 1 has only the best fits; stretch and promoted picks start in round 2.',
+      shortlist: 'Your maybes in one place. Pick one together, or ask for 5 different picks.',
+      match: 'Decided. With others, save the group for one-tap setup. Then press Play now.',
+      playing: 'Back out during the first minutes if the pick disappoints. Success = 10 minutes, or half of a short episode.',
+      nomatch: 'Nothing clicked. Try 5 different picks, change the mood, or take the closest match.'
+    }[S.screen];
+  }
+  function guide() {
+    var cur = { home: 0, who: 1, pick: 2, shortlist: 3, match: 3, playing: 3, nomatch: 4 }[S.screen];
+    return STEPS.map(function (s, i) { return '<div class="step' + (i === cur ? ' on' : '') + '"><b>' + (i + 1) + '. ' + s[0] + '</b>' + s[1] + '</div>'; }).join('');
+  }
+  function srText() {
+    if (S.screen === 'pick') { var t = list()[S.idx]; return 'Pick ' + (S.idx + 1) + ' of ' + list().length + ': ' + t.title + '. ' + (firstMiss(t) || 'Ticks every box for tonight.'); }
+    if (S.screen === 'match') return 'It’s a match: ' + BYKEY[S.matchKey].title + '.';
+    return { home: 'Home screen.', who: 'Who is on the sofa?', shortlist: 'Your shortlist.', playing: 'Now playing.', nomatch: 'Nothing clicked this time.' }[S.screen];
+  }
+  function panel() {
+    var m = [['A/B group', VARIANT === 'test' ? 'Test' : 'Control'], ['Setup time', S.firstCardMs == null ? '—' : fmt(S.firstCardMs)], ['Time to decide', S.decidedMs == null ? '—' : fmt(S.decidedMs)],
+      ['Titles seen', S.seen ? String(S.seen) : '—'], ['Rounds', S.order.length ? String(S.round + 1) : '—'], ['Outcome', S.outcome || '—']];
+    document.getElementById('kpis').innerHTML = m.map(function (x) { return '<div><b>' + esc(x[1]) + '</b>' + x[0] + '</div>'; }).join('');
+    document.getElementById('events').innerHTML = LOG.length ? LOG.slice(0, 10).map(function (e) { return '<li><span class="et">' + fmt(e.t) + '</span><code>' + esc(e.name) + '</code><span class="ed">' + esc(e.detail) + '</span></li>'; }).join('') : '<li class="empty">Events appear here as you use the prototype.</li>';
+  }
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    
-                    <div>
-                        <ul class="space-y-8 mb-10">
-                            <!-- Solution 1: AI Chatbot & Supercash -->
-                            <li class="flex gap-6">
-                                <div class="w-14 h-14 shrink-0 bg-accentPop rounded-2xl flex items-center justify-center text-2xl shadow-lg">
-                                    <i class="fa-solid fa-robot"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-xl font-bold mb-2">AI Support Chatbot & Supercash</h4>
-                                    <p class="text-gray-400 mb-2">Integrating an AI chatbot would help customers instantly, saving the company money while perfectly resolving common issues.</p>
-                                    <p class="text-sm text-accentLight border-l-2 border-accentPop pl-3"><i class="fa-solid fa-bolt mr-1"></i> <strong>Proactive Resolution:</strong> If the delivery is taking more time, the AI chatbot autonomously detects the delay and provides "Super Cash" to the user, shifting the narrative from "They failed" to "They compensated me."</p>
-                                </div>
-                            </li>
-                            <!-- Solution 2: Vet Credentials -->
-                            <li class="flex gap-6">
-                                <div class="w-14 h-14 shrink-0 bg-successGreen rounded-2xl flex items-center justify-center text-2xl shadow-lg">
-                                    <i class="fa-solid fa-user-check"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-xl font-bold mb-2">Vet Credibility & Transparency</h4>
-                                    <p class="text-gray-400">To fix the Vet quality trust issue, we must prominently share the specific <strong>years of experience</strong> the vets have and their exact <strong>degrees</strong> (e.g., BVSc & AH) on their profile cards before booking to regain trust from the user.</p>
-                                </div>
-                            </li>
-                            <!-- Solution 3: Delivery Promise Score -->
-                            <li class="flex gap-6">
-                                <div class="w-14 h-14 shrink-0 bg-accentBrown rounded-2xl flex items-center justify-center text-2xl shadow-lg">
-                                    <i class="fa-solid fa-calculator"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-xl font-bold mb-2">Delivery Promise Score</h4>
-                                    <p class="text-gray-400">Dynamic calculation based on user pin code, local warehouse stock, and courier metrics to set accurate expectations at checkout.</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="bg-white text-textDark p-8 rounded-[30px] shadow-2xl relative transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
-                        <div class="absolute -top-4 -right-4 bg-accentPop text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">Interactive UI Mockup</div>
-                        
-                        <h4 class="font-heading font-bold text-2xl border-b border-gray-200 pb-4 mb-6">Checkout Summary</h4>
-                        
-                        <div class="mb-8">
-                            <div class="flex justify-between mb-2">
-                                <span class="font-bold text-gray-700">Delivery Reliability Score</span>
-                                <span id="score-display" class="font-bold text-accentPop">88%</span>
-                            </div>
-                            
-                            <input type="range" id="score-slider" min="50" max="100" value="88" class="interactive-range mb-2">
-                            <p class="text-xs text-gray-500 text-center"><i class="fa-solid fa-arrows-left-right"></i> Drag slider to simulate SLA conditions</p>
-                        </div>
-
-                        <div id="protection-alert" class="bg-[#F6FBE8] border-l-4 border-accentPop p-4 rounded-r-xl mb-6 transition-all duration-300">
-                            <div class="flex items-center gap-2 mb-1">
-                                <i class="fa-solid fa-robot text-accentPop"></i>
-                                <span class="font-bold text-accentPop">AI Delay Protection Active</span>
-                            </div>
-                            <p class="text-sm text-gray-600">Our AI Bot will auto-credit 5% Supercash to your wallet if the order is delayed beyond 60 mins.</p>
-                        </div>
-                        
-                        <div id="standard-alert" class="bg-green-50 border-l-4 border-successGreen p-4 rounded-r-xl mb-6 hidden transition-all duration-300">
-                            <div class="flex items-center gap-2 mb-1">
-                                <i class="fa-solid fa-check-circle text-successGreen"></i>
-                                <span class="font-bold text-successGreen">High Reliability Area</span>
-                            </div>
-                            <p class="text-sm text-gray-600">Delivery expected precisely within 60 minutes.</p>
-                        </div>
-
-                        <button class="w-full bg-textDark text-white py-4 rounded-xl font-bold hover:bg-accentBrown transition-colors">
-                            Pay ₹1,499
-                        </button>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section id="execution" class="min-h-screen p-10 lg:p-20 border-t-4 border-white bg-bgWarm">
-            <div class="max-w-5xl mx-auto">
-                <div class="mb-16">
-                    <h2 class="text-4xl font-heading font-extrabold text-textDark inline-block border-b-4 border-accentPop pb-2 mb-4">Execution & Measurement</h2>
-                    <p class="text-lg text-gray-700 max-w-3xl">How to track the success of the new features and the immediate next steps if I joined tomorrow.</p>
-                </div>
-
-                <h3 class="text-2xl font-bold mb-8 flex items-center"><i class="fa-solid fa-chart-line text-accentPop mr-3"></i> How I'd Measure Success</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-                    <div class="glass-card p-6 rounded-2xl flex items-start gap-4">
-                        <div class="bg-white p-3 rounded-xl shadow-sm text-accentBrown"><i class="fa-solid fa-robot text-xl"></i></div>
-                        <div>
-                            <h4 class="font-bold text-lg">AI Resolution Rate</h4>
-                            <p class="text-sm text-gray-600 mt-1">Percentage of tickets successfully closed by the chatbot without human escalation.</p>
-                        </div>
-                    </div>
-                    <div class="glass-card p-6 rounded-2xl flex items-start gap-4">
-                        <div class="bg-white p-3 rounded-xl shadow-sm text-accentBrown"><i class="fa-solid fa-user-doctor text-xl"></i></div>
-                        <div>
-                            <h4 class="font-bold text-lg">Vet Booking Conversion</h4>
-                            <p class="text-sm text-gray-600 mt-1">Increase in tele-consult bookings after adding degrees and experience badges.</p>
-                        </div>
-                    </div>
-                    <div class="glass-card p-6 rounded-2xl flex items-start gap-4">
-                        <div class="bg-white p-3 rounded-xl shadow-sm text-accentBrown"><i class="fa-solid fa-headset text-xl"></i></div>
-                        <div>
-                            <h4 class="font-bold text-lg">WISMO Ticket Volume</h4>
-                            <p class="text-sm text-gray-600 mt-1">Tracking drop in "Where is my order?" support queries reaching live agents.</p>
-                        </div>
-                    </div>
-                    <div class="glass-card p-6 rounded-2xl flex items-start gap-4">
-                        <div class="bg-white p-3 rounded-xl shadow-sm text-accentBrown"><i class="fa-solid fa-face-smile text-xl"></i></div>
-                        <div>
-                            <h4 class="font-bold text-lg">CSAT & NPS Trend</h4>
-                            <p class="text-sm text-gray-600 mt-1">Are we actively rebuilding trust and satisfaction among the core user base?</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-[30px] p-10 border-2 border-accentBrown shadow-lg relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-accentLight/30 rounded-bl-full"></div>
-                    <h3 class="text-2xl font-bold mb-8 relative z-10"><i class="fa-regular fa-calendar-days text-accentBrown mr-3"></i> Next Steps: Day 1 to 30</h3>
-                    
-                    <ul class="space-y-6 relative z-10">
-                        <li class="flex items-start gap-4">
-                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-accentPop text-white flex items-center justify-center font-bold">1</span>
-                            <div>
-                                <h4 class="font-bold text-xl text-textDark">Vet Credibility Audit</h4>
-                                <p class="text-gray-600 mt-1">Immediately audit the current roster of tele-consult vets, compile their degrees and years of experience, and push a UI update to display these trust signals.</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-4">
-                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-accentPop text-white flex items-center justify-center font-bold">2</span>
-                            <div>
-                                <h4 class="font-bold text-xl text-textDark">Deploy AI Agent & Supercash Protocol</h4>
-                                <p class="text-gray-600 mt-1">Integrate an AI support layer that recognizes breached SLAs and instantly triggers the "Supercash" compensation loop, drastically cutting down manual resolution times.</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="mt-20 text-center pb-20">
-                    <h2 class="text-5xl font-heading font-extrabold text-accentBrown mb-4">Thank You!</h2>
-                    <p class="text-2xl font-bold text-textDark mb-6">I'm Pratheeksha Prakash</p>
-                    <p class="text-gray-600 max-w-2xl mx-auto mb-8">An Aspiring Product Manager with 4 years at IBM, passionate about building user-centric, high-growth products. Have you faced delivery issues as a pet parent? Let's discuss!</p>
-                    
-                    <div class="flex justify-center gap-4">
-                        <a href="mailto:pratheekshaprakash0108@gmail.com" class="bg-white text-textDark border-2 border-accentBrown px-6 py-3 rounded-full font-bold hover:bg-accentBrown hover:text-white transition-colors">
-                            <i class="fa-solid fa-envelope mr-2"></i> Email Me
-                        </a>
-                        <a href="https://www.linkedin.com/in/pratheeksha-prakash/" target="_blank" rel="noopener noreferrer" class="bg-[#0A66C2] text-white px-6 py-3 rounded-full font-bold hover:bg-blue-800 transition-colors">
-                            <i class="fa-brands fa-linkedin mr-2"></i> LinkedIn
-                        </a>
-                    </div>
-                    <p class="font-heading text-accentPop font-bold text-xl mt-8 transform -rotate-2">Let's build together! 🚀</p>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <script>
-        // --- Navigation Logic (Scroll Spy) ---
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('.nav-link');
-        const mainContent = document.getElementById('main-content');
-
-        mainContent.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (mainContent.scrollTop >= (sectionTop - sectionHeight / 3)) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                link.classList.add('text-textDark');
-                link.classList.remove('text-white');
-                if (link.getAttribute('href').includes(current)) {
-                    link.classList.add('active');
-                    link.classList.remove('text-textDark');
-                    link.classList.add('text-white');
-                }
-            });
-        });
-
-        // --- Persona Tab Logic ---
-        function switchPersona(persona) {
-            const btnAryan = document.getElementById('btn-aryan');
-            const btnCouple = document.getElementById('btn-couple');
-            const contentAryan = document.getElementById('content-aryan');
-            const contentCouple = document.getElementById('content-couple');
-
-            if (persona === 'aryan') {
-                btnAryan.classList.add('bg-accentBrown', 'text-white', 'shadow-md');
-                btnAryan.classList.remove('text-gray-500', 'hover:bg-white');
-                
-                btnCouple.classList.remove('bg-accentBrown', 'text-white', 'shadow-md');
-                btnCouple.classList.add('text-gray-500', 'hover:bg-white');
-
-                contentAryan.classList.remove('hidden');
-                contentCouple.classList.add('hidden');
-            } else {
-                btnCouple.classList.add('bg-accentBrown', 'text-white', 'shadow-md');
-                btnCouple.classList.remove('text-gray-500', 'hover:bg-white');
-                
-                btnAryan.classList.remove('bg-accentBrown', 'text-white', 'shadow-md');
-                btnAryan.classList.add('text-gray-500', 'hover:bg-white');
-
-                contentCouple.classList.remove('hidden');
-                contentAryan.classList.add('hidden');
-            }
-        }
-
-        // --- Interactive Slider Logic (Solution Phase) ---
-        const slider = document.getElementById('score-slider');
-        const scoreDisplay = document.getElementById('score-display');
-        const protectionAlert = document.getElementById('protection-alert');
-        const standardAlert = document.getElementById('standard-alert');
-
-        slider.addEventListener('input', (e) => {
-            const val = e.target.value;
-            scoreDisplay.innerText = val + '%';
-            
-            // Adjust slider background fill dynamically
-            const percentage = ((val - slider.min) / (slider.max - slider.min)) * 100;
-            slider.style.background = `linear-gradient(to right, #A8CF45 0%, #A8CF45 ${percentage}%, #DCECB2 ${percentage}%, #DCECB2 100%)`;
-
-            if (val < 90) {
-                protectionAlert.classList.remove('hidden');
-                standardAlert.classList.add('hidden');
-                scoreDisplay.className = 'font-bold text-accentPop';
-            } else {
-                protectionAlert.classList.add('hidden');
-                standardAlert.classList.remove('hidden');
-                scoreDisplay.className = 'font-bold text-successGreen';
-            }
-        });
-
-        // Initialize slider background
-        const initialVal = slider.value;
-        const initialPercentage = ((initialVal - slider.min) / (slider.max - slider.min)) * 100;
-        slider.style.background = `linear-gradient(to right, #A8CF45 0%, #A8CF45 ${initialPercentage}%, #DCECB2 ${initialPercentage}%, #DCECB2 100%)`;
-
-        // --- Chart.js Initialization ---
-        document.addEventListener('DOMContentLoaded', function() {
-            const ctx = document.getElementById('marketChart').getContext('2d');
-            
-            new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['First-Time Parents', 'Experienced Parents'],
-                    datasets: [{
-                        data: [70, 30],
-                        backgroundColor: [
-                            '#A8CF45', // accentBrown
-                            '#DCECB2'  // accentLight
-                        ],
-                        borderWidth: 0,
-                        hoverOffset: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '75%',
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return ' ' + context.label + ': ' + context.raw + '%';
-                                }
-                            },
-                            backgroundColor: '#2F3A1F',
-                            padding: 10,
-                            cornerRadius: 8,
-                            titleFont: { family: 'Lato', size: 14 },
-                            bodyFont: { family: 'Lato', size: 14 }
-                        }
-                    }
-                },
-                plugins: [{
-                    id: 'textCenter',
-                    beforeDraw: function(chart) {
-                        var width = chart.width,
-                            height = chart.height,
-                            ctx = chart.ctx;
-
-                        ctx.restore();
-                        var fontSize = (height / 114).toFixed(2);
-                        ctx.font = "bold " + fontSize + "em Poppins";
-                        ctx.textBaseline = "middle";
-                        ctx.fillStyle = "#A8CF45";
-
-                        var text = "70%",
-                            textX = Math.round((width - ctx.measureText(text).width) / 2),
-                            textY = height / 2;
-
-                        ctx.fillText(text, textX, textY);
-                        ctx.save();
-                    }
-                }]
-            });
-        });
-    </script>
+  // ---------- Render & wiring ----------
+  var tv = document.getElementById('tv');
+  var lastScreen = null;
+  function render() {
+    uid = 0;
+    var changed = lastScreen !== S.screen, hadFocus = tv.contains(document.activeElement);
+    lastScreen = S.screen;
+    tv.classList.toggle('lite', LITE); tv.classList.toggle('ui-ind', UI !== 'en');
+    tv.innerHTML = ({ home: tvHome, who: tvWho, pick: tvPick, shortlist: tvShortlist, match: tvMatch, playing: tvPlaying, nomatch: tvNoMatch })[S.screen]();
+    if (!changed) tv.querySelectorAll('.fadein').forEach(function (el) { el.classList.remove('fadein'); });
+    if (hadFocus) { var f = tv.querySelector('.cta, .yes, .tbp, .bw[data-act], .pt-btn'); if (f) f.focus({ preventScroll: true }); }
+    document.getElementById('guide').innerHTML = guide();
+    document.getElementById('hint').textContent = hint();
+    document.getElementById('tvlbl').innerHTML = 'Living room TV · one remote for everyone (buttons, or ← → and Enter)';
+    var cur = { scenario: PROFILE, variant: VARIANT, conn: LITE ? 'slow' : 'fast', ui: UI };
+    document.querySelectorAll('.scen button[data-act]').forEach(function (b) { var on = cur[b.getAttribute('data-act')] === b.getAttribute('data-arg'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    document.getElementById('scenNote').textContent = shared() ? 'The families I spoke to watch on one profile, so the app asks who is on the sofa (no names) and shows fit checks for the group.' : 'Each person has a profile, so the app also shows a taste match for each adult.';
+    document.getElementById('sr').textContent = srText();
+    panel();
+    if (S.screen === 'home' && !S.nudgeChecked && !nudgeTimer) {
+      nudgeTimer = setTimeout(function () {
+        nudgeTimer = null;
+        if (S.screen !== 'home' || S.nudgeChecked) return;
+        S.nudgeChecked = true;
+        if (VARIANT === 'control') log('nudge_would_show', 'control: not shown, logged for comparison');
+        else if (NUDGE.dismissals >= 2) log('entry_nudge_suppressed', 'dismissed twice: stopped');
+        else if (NUDGE.shownToday) log('entry_nudge_suppressed', 'already shown today');
+        else { NUDGE.shownToday = true; S.nudge = true; log('entry_nudge_shown', 'browsing, nothing played'); }
+        render();
+      }, 3000);
+    }
+    if (S.screen !== 'home' && nudgeTimer) { clearTimeout(nudgeTimer); nudgeTimer = null; }
+  }
+  function scale() { var w = document.getElementById('tvInner').clientWidth; tv.style.transform = 'scale(' + (w / 1280) + ')'; }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-act]'); if (!b || b.disabled) return; act(b.getAttribute('data-act'), b.getAttribute('data-arg')); });
+  document.addEventListener('keydown', function (e) {
+    var onBtn = document.activeElement && document.activeElement.tagName === 'BUTTON' && tv.contains(document.activeElement);
+    if (S.screen === 'pick') {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); act('swipe', 'skip'); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); act('swipe', 'maybe'); }
+      if (e.key === 'Enter' && !onBtn) { e.preventDefault(); act('swipe', 'watch'); }
+      return;
+    }
+    // Remote-style navigation on every other screen: arrows move focus, OK (Enter) presses
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
+    var bs = Array.prototype.slice.call(tv.querySelectorAll('button[data-act]:not([disabled])'));
+    if (!bs.length) return;
+    e.preventDefault();
+    var i = bs.indexOf(document.activeElement), d = (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 1;
+    bs[i < 0 ? 0 : (i + d + bs.length) % bs.length].focus({ preventScroll: true });
+  });
+  setInterval(function () { var el = document.getElementById('tmr'); if (el && S.screen === 'pick') el.textContent = fmt(Date.now() - S.startedAt); }, 1000);
+  window.addEventListener('resize', scale);
+  log('home_viewed', 'one shared family profile');
+  render(); scale();
+})();
+</script>
 </body>
 </html>
